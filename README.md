@@ -238,9 +238,9 @@ Each HTML document follows this structure:
 
 ## Interactive study tools
 
-- **Search all guides:** search section titles, subheadings and quick revision cues from the homepage; filter by guide and learning level. Use `/` to focus search and Enter to open the top result.
+- **Search all guides:** expand the collapsed search section on the topics-first homepage to search section titles, subheadings and quick revision cues; filter by guide and learning level. Use `/` to focus search and Enter to open the top result.
 - **Active recall:** open Quick Revision in any guide, start active recall, and reveal cues individually. Exit the mode to read all cues normally.
-- **Revision progress and saved topics:** mark topics reviewed, filter to unreviewed topics, and save topics for later. The homepage shows overall and per-guide progress and saved topic links. Progress stays in this browser's local storage; it is not synced across devices. Opening individual HTML files still works offline, but browsers may isolate local-file storage per file. Use the deployed site or a local HTTP server for shared progress across guides.
+- **Revision progress and saved topics:** mark topics reviewed, filter to unreviewed topics, and save topics for later. The homepage shows per-guide progress on the topic cards, with overall progress and saved topic links below the guides. Progress stays in this browser's local storage; it is not synced across devices. Opening individual HTML files still works offline, but browsers may isolate local-file storage per file. Use the deployed site or a local HTTP server for shared progress across guides.
 
 ### Regenerating and verifying the study tools
 

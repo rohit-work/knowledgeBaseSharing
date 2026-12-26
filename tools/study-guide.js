@@ -17,7 +17,7 @@
   const warning = K.element('p', 'kb-study-warning', 'Browser storage is unavailable. Changes are kept only while this page is open.');
   warning.hidden = true; toolbar.after(warning);
   const zero = K.element('p', 'kb-study-empty', 'All topics in this guide are reviewed. Clear the filter to see them again.');
-  zero.hidden = true; root.querySelector('.kb-connections').before(zero);
+  zero.hidden = true; root.append(zero);
   const rows = [];
   root.querySelectorAll('.kb-recall-list > li').forEach((li, i) => {
     const a = li.querySelector('a'), cue = li.querySelector('span');

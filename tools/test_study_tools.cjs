@@ -28,6 +28,17 @@ const server = createServer(async (req,res) => {
   await load('index.html');
   assert.equal(await page.locator('.doc-card').count(),8);
   assert.equal(await page.locator('#kb-overall-count').innerText(),'0 / 88 topics reviewed');
+  assert.equal(await page.locator('#kb-global-search').evaluate(e=>e.open),false);
+  assert(!(await page.locator('#kb-search').isVisible()));
+  assert(await page.evaluate(()=>document.querySelector('.doc-card').getBoundingClientRect().top<innerHeight));
+  assert(await page.evaluate(()=>document.querySelector('.kb-study-dashboard').getBoundingClientRect().top>Array.from(document.querySelectorAll('.doc-card')).at(-1).getBoundingClientRect().bottom));
+  await page.locator('#kb-search-title').click();
+  assert(await page.locator('#kb-search').isVisible());
+  await page.locator('#kb-search-title').click();
+  assert(!(await page.locator('#kb-search').isVisible()));
+  await page.keyboard.press('/');
+  assert(await page.locator('#kb-search').isVisible());
+  assert(await page.locator('#kb-search').evaluate(e=>document.activeElement===e));
   await page.locator('#kb-search').fill('Proxy');
   await page.locator('.kb-search-result').first().waitFor();
   assert.match(await page.locator('.kb-search-result').first().innerText(),/Proxy/i);
@@ -48,12 +59,20 @@ const server = createServer(async (req,res) => {
   await page.locator('.kb-search-result').first().click();
   assert(page.url().endsWith(href));
   await page.locator('#'+href.split('#')[1]).waitFor({state:'visible',timeout:10000});
-  await page.locator('nav[data-l="2"] a').count();
+  await page.locator('.kb-global-link').click();
+  await page.locator('#kb-search').waitFor({state:'visible'});
+  assert(page.url().endsWith('#kb-global-search'));
+  await load('index.html?q=Proxy');
+  await page.locator('.kb-search-result').first().waitFor();
+  assert(await page.locator('#kb-global-search').evaluate(e=>e.open));
+  await load('index.html');
+  assert(!(await page.locator('#kb-search').isVisible()));
   if(process.env.KB_SCREENSHOT_DIR){await load('index.html');await page.screenshot({path:path.join(process.env.KB_SCREENSHOT_DIR,'study-home.png'),fullPage:true});}
   const guides=(await readdir(path.join(root,'docs'))).filter(f=>f.endsWith('.html'));
   let total=0;
   for(const [index,f] of guides.entries()){
     await load('docs/'+f+'#L1-quick-revision');
+    assert.equal(await page.locator('.kb-connections').count(),0);
     const rows=page.locator('.kb-recall-list > li');total+=await rows.count();
     const first=rows.first(), cue=first.locator('.kb-cue-text');
     assert(await cue.isVisible());
