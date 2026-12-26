@@ -21,8 +21,9 @@ COMMON = (TOOLS / 'study-common.js').read_text()
 GUIDE_JS = (TOOLS / 'study-guide.js').read_text()
 HOME_JS = (TOOLS / 'study-home.js').read_text()
 
-HOME_PANEL = '''<section class="kb-study-home-search" id="kb-global-search" aria-labelledby="kb-search-title">
-<h2 id="kb-search-title">Search all guides</h2>
+HOME_PANEL = '''<details class="kb-study-home-search" id="kb-global-search">
+<summary id="kb-search-title"><span>Search all guides</span><kbd aria-hidden="true">/</kbd></summary>
+<div class="kb-search-body">
 <form id="kb-search-form" class="kb-search-controls" role="search">
 <label>Search topics<input type="search" id="kb-search" placeholder="e.g. Proxy, volatile, Kafka offset" autocomplete="off" aria-describedby="kb-search-help"></label>
 <label>Guide<select id="kb-search-guide"><option value="">All guides</option></select></label>
@@ -31,8 +32,9 @@ HOME_PANEL = '''<section class="kb-study-home-search" id="kb-global-search" aria
 <p id="kb-search-help" class="kb-search-meta">Search section titles, subheadings and quick revision cues. Press / to focus search.</p>
 <p id="kb-search-status" class="kb-search-status" role="status" aria-live="polite"></p><div id="kb-results" class="kb-results"></div>
 <button type="button" id="kb-search-more" class="kb-study-button kb-search-more" hidden>Show more results</button>
-</section>
-<section class="kb-study-dashboard" aria-labelledby="kb-progress-title">
+</div></details>
+'''
+PROGRESS_PANEL = '''<section class="kb-study-dashboard" aria-labelledby="kb-progress-title">
 <div><h2 id="kb-progress-title">Revision progress</h2><p id="kb-overall-count" class="kb-overall-count" aria-live="polite">0 topics reviewed</p><progress id="kb-overall-meter" class="kb-study-meter" value="0" max="88" aria-label="Overall revision progress"></progress><p id="kb-storage-status" class="kb-search-meta">Progress and saved topics stay in this browser.</p></div>
 <details><summary id="kb-saved-summary">Saved topics (0)</summary><div id="kb-saved-list"></div></details>
 </section>
@@ -46,7 +48,7 @@ def text(fragment):
 
 def clean(s):
     s = re.sub(r'/\* KB-STUDY-CSS:START \*/.*?/\* KB-STUDY-CSS:END \*/\n?', '', s, flags=re.S)
-    s = re.sub(r'<!-- KB-STUDY-(?:HOME|LINK|SCRIPTS):START -->.*?<!-- KB-STUDY-(?:HOME|LINK|SCRIPTS):END -->\n?', '', s, flags=re.S)
+    s = re.sub(r'<!-- KB-STUDY-(?:HOME|PROGRESS|LINK|SCRIPTS):START -->.*?<!-- KB-STUDY-(?:HOME|PROGRESS|LINK|SCRIPTS):END -->\n?', '', s, flags=re.S)
     return s
 
 def marker(kind, value):
@@ -132,6 +134,7 @@ def main():
         result[path]=script(s,GUIDE_JS,json_script('kb-guide-meta',g))
     home=style(home)
     home=home.replace('</header><h2>Core Java Concepts</h2>', '</header>'+marker('HOME',HOME_PANEL)+'<h2>Core Java Concepts</h2>',1)
+    home=home.replace('<footer>',marker('PROGRESS',PROGRESS_PANEL)+'<footer>',1)
     result['index.html']=script(home,HOME_JS,json_script('kb-search-index',data))
     validate(result,data)
     stale=[]

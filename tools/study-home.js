@@ -41,10 +41,17 @@
   guide.addEventListener('change',search);level.addEventListener('change',search);
   more.addEventListener('click', () => {visible+=15;display();});
   $('kb-search-form').addEventListener('submit', e => {e.preventDefault();clearTimeout(timer);search();if(hits[0]) location.href=hits[0].path+'#'+hits[0].id;});
-  document.addEventListener('keydown', e => { if(e.key==='/' && !e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.isContentEditable) {e.preventDefault();input.focus();} });
+  const disclosure = $('kb-global-search');
+  function openSearch(focus = true) {
+    disclosure.open = true;
+    if (focus) input.focus();
+  }
+  document.addEventListener('keydown', e => { if(e.key==='/' && !e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.isContentEditable) {e.preventDefault();openSearch();} });
   const query = new URLSearchParams(location.search).get('q');
-  if(query){input.value=query;search();}
-  if(location.hash==='#kb-global-search')input.focus({preventScroll:true});
+  if(query){openSearch(false);input.value=query;search();}
+  function openFromLink(){if(location.hash==='#kb-global-search')openSearch();}
+  openFromLink();
+  window.addEventListener('hashchange',openFromLink);
   function updateProgress() {
     const state = K.read(), all = data.topics, reviewed = all.filter(t => state.reviewed[t.path+'#'+t.id]).length;
     $('kb-overall-meter').max=all.length; $('kb-overall-meter').value=reviewed;
