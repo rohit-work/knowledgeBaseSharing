@@ -4529,10 +4529,11 @@ document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard
    e.preventDefault();e.stopImmediatePropagation();
    const search=document.getElementById('search');
    if(search.value){search.value=''; document.querySelectorAll('.card.hidden').forEach(c=>c.classList.remove('hidden'));}
-   show(target.closest('.level').id.slice(5),true);
+   const lvl=target.closest('.level');
+   show(lvl.id.slice(5),lvl.classList.contains('on'));
    history.replaceState(null,'','#'+id);
    mark();
-   requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+   target.scrollIntoView({behavior:'instant',block:'start'});
  },true);
  mark();
 })();

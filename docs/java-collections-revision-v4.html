@@ -112,7 +112,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <li><a href="#L2-1-lists-legacy">Lists &amp; legacy</a><span>ArrayList: indexed access and amortized append; LinkedList: node traversal. Prefer ArrayDeque over legacy Stack.</span></li>
 <li><a href="#L2-2-sets-hashing">Sets &amp; hashing</a><span>HashSet relies on equals/hashCode; LinkedHashSet preserves encounter order; TreeSet uses ordering.</span></li>
 <li><a href="#L2-3-maps">Maps</a><span>HashMap hashes keys; LinkedHashMap adds encounter/access order; TreeMap provides sorted navigation.</span></li>
-<li><a href="#L2-4-queues-heaps">Queues &amp; heaps</a><span>Deque handles both ends; PriorityQueue exposes the highest-priority element, not sorted iteration.</span></li>
+<li><a href="#L2-4-queues-heaps">Queues &amp; heaps</a><span>Deque handles both ends; PriorityQueue&#x27;s head is the smallest element by its ordering; iteration is not sorted.</span></li>
 <li><a href="#L2-5-concurrent-collections">Concurrent collections</a><span>ConcurrentHashMap supports concurrent operations, CopyOnWrite favors read-heavy workloads; compound workflows need coordination.</span></li>
 <li><a href="#L2-6-choosing-contracts">Choosing &amp; contracts</a><span>Choose by order, lookup, mutation and concurrency needs; distinguish backed views, copies and immutable data.</span></li>
 </ul>
@@ -4454,10 +4454,11 @@ document.getElementById('search').addEventListener('input',e=>{const q=e.target.
    e.preventDefault();e.stopImmediatePropagation();
    const search=document.getElementById('search');
    if(search.value){search.value=''; document.querySelectorAll('.card.hidden').forEach(c=>c.classList.remove('hidden'));}
-   show(target.closest('.level').id.slice(5),true);
+   const lvl=target.closest('.level');
+   show(lvl.id.slice(5),lvl.classList.contains('on'));
    history.replaceState(null,'','#'+id);
    mark();
-   requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+   target.scrollIntoView({behavior:'instant',block:'start'});
  },true);
  mark();
 })();

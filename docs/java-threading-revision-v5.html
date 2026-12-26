@@ -109,7 +109,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <section class="card kb-recall" id="L1-quick-revision" data-title="Quick Revision — Topic by Topic"><h2>Quick Revision — Topic by Topic</h2><p class="kb-intro">Scan the short cues below. Open any topic to reconstruct the explanation and code in Level 2.</p>
 <ul class="kb-recall-list">
-<li><a href="#L2-1-thread-fundamentals">Threads</a><span>Runnable has no result; Callable returns one. start schedules a thread, run calls the method directly for platform threads.</span></li>
+<li><a href="#L2-1-thread-fundamentals">Threads</a><span>Runnable has no result; Callable returns one. start() launches a new thread; calling run() directly just runs it on the current thread.</span></li>
 <li><a href="#L2-2-executorservice-thread-management">Executors</a><span>Separate task submission from execution; choose pool and queue deliberately, handle rejection and shutdown.</span></li>
 <li><a href="#L2-3-future-completablefuture">Future &amp; CompletableFuture</a><span>Future.get waits; thenApply maps, thenCompose chains dependent futures, thenCombine merges independent ones.</span></li>
 <li><a href="#L2-4-forkjoinpool">ForkJoinPool</a><span>Split CPU work into subtasks, compute below a threshold, fork one branch and join; workers steal tasks.</span></li>
@@ -5102,10 +5102,11 @@ document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard
    e.preventDefault();e.stopImmediatePropagation();
    const search=document.getElementById('search');
    if(search.value){search.value=''; document.querySelectorAll('.card.hidden').forEach(c=>c.classList.remove('hidden'));}
-   show(target.closest('.level').id.slice(5),true);
+   const lvl=target.closest('.level');
+   show(lvl.id.slice(5),lvl.classList.contains('on'));
    history.replaceState(null,'','#'+id);
    mark();
-   requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+   target.scrollIntoView({behavior:'instant',block:'start'});
  },true);
  mark();
 })();

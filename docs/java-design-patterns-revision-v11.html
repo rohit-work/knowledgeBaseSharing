@@ -107,7 +107,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="card kb-recall" id="L1-quick-revision" data-title="Quick Revision — Topic by Topic"><h2>Quick Revision — Topic by Topic</h2><p class="kb-intro">Scan the short cues below. Open any topic to reconstruct the explanation and code in Level 2.</p>
 <h3 class="kb-group-title">Creational</h3>
 <ul class="kb-recall-list">
-<li><a href="#L2-creational-singleton">Singleton</a><span>One instance per defined scope; enum creation occurs at initialization, not merely loading.</span></li>
+<li><a href="#L2-creational-singleton">Singleton</a><span>One instance per defined scope; an enum singleton is created when its class is initialized, on first use.</span></li>
 <li><a href="#L2-creational-prototype">Prototype</a><span>Copy an existing configured object; decide whether nested mutable state also needs copying.</span></li>
 <li><a href="#L2-creational-factory-method">Factory Method</a><span>A creator&#x27;s workflow calls an overridable creation hook; subclasses select the product.</span></li>
 <li><a href="#L2-creational-abstract-factory">Abstract Factory</a><span>Inject a factory that creates compatible products from one family.</span></li>
@@ -10353,10 +10353,11 @@ document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard
    e.preventDefault();e.stopImmediatePropagation();
    const search=document.getElementById('search');
    if(search.value){search.value=''; document.querySelectorAll('.card.hidden').forEach(c=>c.classList.remove('hidden'));}
-   show(target.closest('.level').id.slice(5),true);
+   const lvl=target.closest('.level');
+   show(lvl.id.slice(5),lvl.classList.contains('on'));
    history.replaceState(null,'','#'+id);
    mark();
-   requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+   target.scrollIntoView({behavior:'instant',block:'start'});
  },true);
  mark();
 })();
