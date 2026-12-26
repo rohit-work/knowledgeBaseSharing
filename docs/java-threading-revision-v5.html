@@ -58,12 +58,70 @@ h3{border-left:3px solid var(--acc);padding-left:8px}
 @media print{details.qa{break-inside:avoid}details.qa>*{display:block}}
 :not(pre)>code{overflow-wrap:anywhere}
 .twrap code{overflow-wrap:normal}
+
+/* Knowledge Base: consistent, self-contained guide styling */
+:root{--kb-accent:#0f766e;--kb-accent-ink:#fff;--kb-soft:#e7f4f1;--kb-edge:#c2ded8;--kb-title:#143b3d}
+@media(prefers-color-scheme:dark){:root{--kb-accent:#5eead4;--kb-accent-ink:#092e29;--kb-soft:#152c2b;--kb-edge:#31534e;--kb-title:#ccfbf1}}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{box-shadow:0 1px 6px #00000008;padding:10px 22px 12px}
+header h1{font-size:20px;letter-spacing:-.025em;margin-bottom:7px}
+header .sub{letter-spacing:normal}
+.kb-back{display:inline-flex;align-items:center;gap:5px;color:var(--kb-accent);font-size:12px;font-weight:650;text-decoration:none;margin-bottom:4px}
+.kb-back:hover{text-decoration:underline}
+.tab{border-radius:8px;padding:7px 12px;transition:background .12s}
+.tab.on{background:var(--kb-accent);border-color:var(--kb-accent);color:var(--kb-accent-ink)}
+#search{border-radius:8px}
+.wrap{max-width:1380px;gap:24px;padding:22px 24px 60px}
+nav{top:var(--kb-sticky-top,125px);max-height:calc(100dvh - var(--kb-sticky-top,125px) - 20px);flex:0 0 230px;line-height:1.45}
+nav strong{display:block;font-size:12px;letter-spacing:.035em;color:var(--mut);padding:0 8px 8px}
+nav a{padding:7px 9px;border-radius:6px}
+nav a[data-t="L1-quick-revision"]{font-weight:700;background:var(--kb-soft);color:var(--kb-accent);margin-bottom:5px}
+nav a[aria-current="location"]{background:var(--kb-soft);color:var(--kb-accent);font-weight:650}
+.card{border-radius:10px;scroll-margin-top:calc(var(--kb-sticky-top,125px) + 8px)}
+.level > h2{color:var(--kb-title)}
+.card h2{color:var(--kb-title);font-size:22px;border-bottom:1px solid var(--line);letter-spacing:-.015em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--kb-accent);outline-offset:3px}
+.kb-recall{border-top:3px solid var(--kb-accent);padding:20px 23px}
+#L1-mental-map table td:first-child{font-weight:600;color:var(--acc2);white-space:nowrap}
+.kb-recall h2{border:none;margin:0;padding:0;color:var(--kb-title);font-size:25px}
+.kb-recall .kb-intro{font-size:14px;color:var(--mut);margin:3px 0 17px}
+.kb-group-title{border:0;padding:0;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;margin:18px 0 5px}
+.kb-recall-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.kb-recall-list li{margin:0;display:grid;grid-template-columns:minmax(125px,25%) 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.kb-recall-list a{font-weight:670;text-decoration:none;color:var(--kb-accent)}
+.kb-recall-list a:hover{text-decoration:underline}
+.kb-recall-list a::after{content:" →";font-size:11px}
+.kb-connections{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.kb-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.kb-link{display:block;background:var(--kb-soft);border:1px solid var(--kb-edge);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.45}
+.kb-link strong{display:block;color:var(--kb-accent);font-size:13px;margin-bottom:3px}
+.kb-link:hover{border-color:var(--kb-accent);text-decoration:none}
+.kb-return{font-size:13px;color:var(--kb-accent);font-weight:650;text-decoration:none;display:inline-block;margin-bottom:12px}
+@media(max-width:820px){header{padding:9px 12px}.wrap{padding:14px 12px 40px;gap:10px;flex-direction:column}nav{display:block;position:static;flex:auto;width:100%;max-height:145px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--card)}nav.hidden{display:none}main{width:100%}.card{padding:15px}.kb-links{grid-template-columns:1fr}.kb-recall-list li{grid-template-columns:1fr;gap:2px;padding:8px 0}header .sub{display:block;font-size:11px}.tab{font-size:12px;padding:6px 8px}#search{flex:1;min-width:120px}.kb-recall h2{font-size:22px}}
+@media print{header,nav,.kb-back,.kb-return{display:none!important}.wrap{display:block;padding:0}.card{break-inside:auto}}
+
 </style></head><body>
-<header><h1>Java Threads &amp; Concurrency <span class="sub">Recall · Reconstruct · Master — Java 21 baseline, Java 24/25 changes marked</span></h1>
+<header><a class="kb-back" href="../index.html">← Knowledge Base</a><h1>Java Threads &amp; Concurrency <span class="sub">Recall · Reconstruct · Master — Java 21 baseline, Java 24/25 changes marked</span></h1>
 <div class="tabs"><button class="tab on" data-l="1">Level 1 · Recall · 5 min</button><button class="tab" data-l="2">Level 2 · Reconstruct · 30 min</button><button class="tab" data-l="3">Level 3 · Master · Deep dive</button>
 <input id="search" type="search" placeholder="Search all levels"></div></header>
-<div class="wrap"><nav data-l="1" class=""><strong>Level 1 · Recall · 5 min</strong><a href="#L1-mental-map" data-t="L1-mental-map">Mental Map</a><a href="#L1-fundamental-model" data-t="L1-fundamental-model">Fundamental Model</a><a href="#L1-class-hierarchy-at-a-glance" data-t="L1-class-hierarchy-at-a-glance">Class Hierarchy at a Glance</a><a href="#L1-what-should-i-use-and-when" data-t="L1-what-should-i-use-and-when">What Should I Use and When</a><a href="#L1-essential-code-one-minute-recall" data-t="L1-essential-code-one-minute-recall">Essential Code — One-Minute Recall</a><a href="#L1-key-identifiers" data-t="L1-key-identifiers">Key Identifiers</a><a href="#L1-memory-hooks-one-line-per-concept" data-t="L1-memory-hooks-one-line-per-concept">Memory Hooks — One Line per Concept</a><a href="#L1-the-most-important-distinction" data-t="L1-the-most-important-distinction">The Most Important Distinction</a></nav><nav data-l="2" class="hidden"><strong>Level 2 · Reconstruct · 30 min</strong><a href="#L2-1-thread-fundamentals" data-t="L2-1-thread-fundamentals">1. Thread Fundamentals</a><a href="#L2-2-executorservice-thread-management" data-t="L2-2-executorservice-thread-management">2. ExecutorService &amp; Thread Management</a><a href="#L2-3-future-completablefuture" data-t="L2-3-future-completablefuture">3. Future &amp; CompletableFuture</a><a href="#L2-4-forkjoinpool" data-t="L2-4-forkjoinpool">4. ForkJoinPool</a><a href="#L2-5-virtual-threads" data-t="L2-5-virtual-threads">5. Virtual Threads</a><a href="#L2-6-java-memory-model-synchronization" data-t="L2-6-java-memory-model-synchronization">6. Java Memory Model &amp; Synchronization</a><a href="#L2-7-coordination-modern-concurrency" data-t="L2-7-coordination-modern-concurrency">7. Coordination &amp; Modern Concurrency</a></nav><nav data-l="3" class="hidden"><strong>Level 3 · Master · Deep dive</strong><a href="#L3-8-thread-internals-lifecycle" data-t="L3-8-thread-internals-lifecycle">8 Thread Internals &amp; Lifecycle</a><a href="#L3-deep-dive-thread-fundamentals" data-t="L3-deep-dive-thread-fundamentals">Deep Dive · Thread Fundamentals</a><a href="#L3-9-threadpoolexecutor-internal-working" data-t="L3-9-threadpoolexecutor-internal-working">9 ThreadPoolExecutor Internal Working</a><a href="#L3-deep-dive-executorservice-thread-management" data-t="L3-deep-dive-executorservice-thread-management">Deep Dive · ExecutorService &amp; Thread Management</a><a href="#L3-10-completablefuture-advanced" data-t="L3-10-completablefuture-advanced">10 CompletableFuture Advanced</a><a href="#L3-deep-dive-future-completablefuture" data-t="L3-deep-dive-future-completablefuture">Deep Dive · Future &amp; CompletableFuture</a><a href="#L3-11-forkjoinpool-internals-enterprise" data-t="L3-11-forkjoinpool-internals-enterprise">11 ForkJoinPool Internals &amp; Enterprise</a><a href="#L3-deep-dive-forkjoinpool" data-t="L3-deep-dive-forkjoinpool">Deep Dive · ForkJoinPool</a><a href="#L3-12-virtual-threads-jvm-internals" data-t="L3-12-virtual-threads-jvm-internals">12 Virtual Threads JVM Internals</a><a href="#L3-deep-dive-virtual-threads" data-t="L3-deep-dive-virtual-threads">Deep Dive · Virtual Threads</a><a href="#L3-13-jmm-deeper" data-t="L3-13-jmm-deeper">13 JMM Deeper</a><a href="#L3-14-locks-concurrent-state" data-t="L3-14-locks-concurrent-state">14 Locks &amp; Concurrent State</a><a href="#L3-15-cas-atomics-aba" data-t="L3-15-cas-atomics-aba">15 CAS &amp; Atomics (ABA)</a><a href="#L3-deep-dive-java-memory-model-synchronization" data-t="L3-deep-dive-java-memory-model-synchronization">Deep Dive · Java Memory Model &amp; Synchronization</a><a href="#L3-16-aqs-locksupport-custom-synchronizers" data-t="L3-16-aqs-locksupport-custom-synchronizers">16 AQS, LockSupport &amp; Custom Synchronizers</a><a href="#L3-17-coordination-utilities" data-t="L3-17-coordination-utilities">17 Coordination Utilities</a><a href="#L3-18-concurrent-collections" data-t="L3-18-concurrent-collections">18 Concurrent Collections</a><a href="#L3-19-threadlocal-scopedvalue-context" data-t="L3-19-threadlocal-scopedvalue-context">19 ThreadLocal, ScopedValue &amp; Context</a><a href="#L3-20-structured-concurrency" data-t="L3-20-structured-concurrency">20 Structured Concurrency</a><a href="#L3-deep-dive-coordination-modern-concurrency" data-t="L3-deep-dive-coordination-modern-concurrency">Deep Dive · Coordination &amp; Modern Concurrency</a><a href="#L3-21-architecture-how-it-works-together" data-t="L3-21-architecture-how-it-works-together">21 Architecture — How It Works Together</a><a href="#L3-22-production-troubleshooting" data-t="L3-22-production-troubleshooting">22 Production Troubleshooting</a><a href="#L3-23-concurrency-evolution-timeline" data-t="L3-23-concurrency-evolution-timeline">23 Concurrency Evolution Timeline</a><a href="#L3-24-senior-interview-questions" data-t="L3-24-senior-interview-questions">24 Senior Interview Questions</a><a href="#L3-25-traps-final-memory-map" data-t="L3-25-traps-final-memory-map">25 Traps &amp; Final Memory Map</a></nav><main><div class="level on" id="level1"><h2 style="margin:4px 2px 14px">Level 1 · Recall · 5 min</h2>
+<div class="wrap"><nav data-l="1" class=""><strong>Level 1 · Recall · 5 min</strong><a href="#L1-quick-revision" data-t="L1-quick-revision">Quick Revision</a><a href="#L1-mental-map" data-t="L1-mental-map">Mental Map</a><a href="#L1-fundamental-model" data-t="L1-fundamental-model">Fundamental Model</a><a href="#L1-class-hierarchy-at-a-glance" data-t="L1-class-hierarchy-at-a-glance">Class Hierarchy at a Glance</a><a href="#L1-what-should-i-use-and-when" data-t="L1-what-should-i-use-and-when">What Should I Use and When</a><a href="#L1-essential-code-one-minute-recall" data-t="L1-essential-code-one-minute-recall">Essential Code — One-Minute Recall</a><a href="#L1-key-identifiers" data-t="L1-key-identifiers">Key Identifiers</a><a href="#L1-memory-hooks-one-line-per-concept" data-t="L1-memory-hooks-one-line-per-concept">Memory Hooks — One Line per Concept</a><a href="#L1-the-most-important-distinction" data-t="L1-the-most-important-distinction">The Most Important Distinction</a></nav><nav data-l="2" class="hidden"><strong>Level 2 · Reconstruct · 30 min</strong><a href="#L2-1-thread-fundamentals" data-t="L2-1-thread-fundamentals">1. Thread Fundamentals</a><a href="#L2-2-executorservice-thread-management" data-t="L2-2-executorservice-thread-management">2. ExecutorService &amp; Thread Management</a><a href="#L2-3-future-completablefuture" data-t="L2-3-future-completablefuture">3. Future &amp; CompletableFuture</a><a href="#L2-4-forkjoinpool" data-t="L2-4-forkjoinpool">4. ForkJoinPool</a><a href="#L2-5-virtual-threads" data-t="L2-5-virtual-threads">5. Virtual Threads</a><a href="#L2-6-java-memory-model-synchronization" data-t="L2-6-java-memory-model-synchronization">6. Java Memory Model &amp; Synchronization</a><a href="#L2-7-coordination-modern-concurrency" data-t="L2-7-coordination-modern-concurrency">7. Coordination &amp; Modern Concurrency</a></nav><nav data-l="3" class="hidden"><strong>Level 3 · Master · Deep dive</strong><a href="#L3-8-thread-internals-lifecycle" data-t="L3-8-thread-internals-lifecycle">8 Thread Internals &amp; Lifecycle</a><a href="#L3-deep-dive-thread-fundamentals" data-t="L3-deep-dive-thread-fundamentals">Deep Dive · Thread Fundamentals</a><a href="#L3-9-threadpoolexecutor-internal-working" data-t="L3-9-threadpoolexecutor-internal-working">9 ThreadPoolExecutor Internal Working</a><a href="#L3-deep-dive-executorservice-thread-management" data-t="L3-deep-dive-executorservice-thread-management">Deep Dive · ExecutorService &amp; Thread Management</a><a href="#L3-10-completablefuture-advanced" data-t="L3-10-completablefuture-advanced">10 CompletableFuture Advanced</a><a href="#L3-deep-dive-future-completablefuture" data-t="L3-deep-dive-future-completablefuture">Deep Dive · Future &amp; CompletableFuture</a><a href="#L3-11-forkjoinpool-internals-enterprise" data-t="L3-11-forkjoinpool-internals-enterprise">11 ForkJoinPool Internals &amp; Enterprise</a><a href="#L3-deep-dive-forkjoinpool" data-t="L3-deep-dive-forkjoinpool">Deep Dive · ForkJoinPool</a><a href="#L3-12-virtual-threads-jvm-internals" data-t="L3-12-virtual-threads-jvm-internals">12 Virtual Threads JVM Internals</a><a href="#L3-deep-dive-virtual-threads" data-t="L3-deep-dive-virtual-threads">Deep Dive · Virtual Threads</a><a href="#L3-13-jmm-deeper" data-t="L3-13-jmm-deeper">13 JMM Deeper</a><a href="#L3-14-locks-concurrent-state" data-t="L3-14-locks-concurrent-state">14 Locks &amp; Concurrent State</a><a href="#L3-15-cas-atomics-aba" data-t="L3-15-cas-atomics-aba">15 CAS &amp; Atomics (ABA)</a><a href="#L3-deep-dive-java-memory-model-synchronization" data-t="L3-deep-dive-java-memory-model-synchronization">Deep Dive · Java Memory Model &amp; Synchronization</a><a href="#L3-16-aqs-locksupport-custom-synchronizers" data-t="L3-16-aqs-locksupport-custom-synchronizers">16 AQS, LockSupport &amp; Custom Synchronizers</a><a href="#L3-17-coordination-utilities" data-t="L3-17-coordination-utilities">17 Coordination Utilities</a><a href="#L3-18-concurrent-collections" data-t="L3-18-concurrent-collections">18 Concurrent Collections</a><a href="#L3-19-threadlocal-scopedvalue-context" data-t="L3-19-threadlocal-scopedvalue-context">19 ThreadLocal, ScopedValue &amp; Context</a><a href="#L3-20-structured-concurrency" data-t="L3-20-structured-concurrency">20 Structured Concurrency</a><a href="#L3-deep-dive-coordination-modern-concurrency" data-t="L3-deep-dive-coordination-modern-concurrency">Deep Dive · Coordination &amp; Modern Concurrency</a><a href="#L3-21-architecture-how-it-works-together" data-t="L3-21-architecture-how-it-works-together">21 Architecture — How It Works Together</a><a href="#L3-22-production-troubleshooting" data-t="L3-22-production-troubleshooting">22 Production Troubleshooting</a><a href="#L3-23-concurrency-evolution-timeline" data-t="L3-23-concurrency-evolution-timeline">23 Concurrency Evolution Timeline</a><a href="#L3-24-senior-interview-questions" data-t="L3-24-senior-interview-questions">24 Senior Interview Questions</a><a href="#L3-25-traps-final-memory-map" data-t="L3-25-traps-final-memory-map">25 Traps &amp; Final Memory Map</a></nav><main><div class="level on" id="level1"><h2 style="margin:4px 2px 14px">Level 1 · Recall · 5 min</h2>
 <p class="lead">Purpose: recall. Skim the mental map, the decision tables and the must-know code. If a line feels unfamiliar, follow its link into Level 2.</p>
+
+<section class="card kb-recall" id="L1-quick-revision" data-title="Quick Revision — Topic by Topic"><h2>Quick Revision — Topic by Topic</h2><p class="kb-intro">Scan the short cues below. Open any topic to reconstruct the explanation and code in Level 2.</p>
+<ul class="kb-recall-list">
+<li><a href="#L2-1-thread-fundamentals">Threads</a><span>Runnable has no result; Callable returns one. start schedules a thread, run calls the method directly for platform threads.</span></li>
+<li><a href="#L2-2-executorservice-thread-management">Executors</a><span>Separate task submission from execution; choose pool and queue deliberately, handle rejection and shutdown.</span></li>
+<li><a href="#L2-3-future-completablefuture">Future &amp; CompletableFuture</a><span>Future.get waits; thenApply maps, thenCompose chains dependent futures, thenCombine merges independent ones.</span></li>
+<li><a href="#L2-4-forkjoinpool">ForkJoinPool</a><span>Split CPU work into subtasks, compute below a threshold, fork one branch and join; workers steal tasks.</span></li>
+<li><a href="#L2-5-virtual-threads">Virtual threads</a><span>Cheap thread-per-task for blocking I/O; don&#x27;t pool them or confuse concurrency with downstream capacity.</span></li>
+<li><a href="#L2-6-java-memory-model-synchronization">Java Memory Model</a><span>Happens-before guarantees visibility and ordering; volatile is not compound atomicity; locks protect invariants.</span></li>
+<li><a href="#L2-7-coordination-modern-concurrency">Coordination</a><span>Semaphore limits permits; latch waits once; barrier coordinates phases; structured concurrency binds task lifetime.</span></li>
+</ul>
+<div class="kb-connections"><h3 class="kb-group-title">Connect the concepts</h3><div class="kb-links">
+<a class="kb-link" href="java-functional-programming-revision-v3.html#L2-6-stream-pipeline-anatomy"><strong>Functional Programming · Streams →</strong>Parallel execution and pipeline composition</a>
+<a class="kb-link" href="java-collections-revision-v4.html#L2-5-concurrent-collections"><strong>Collections · Concurrent collections →</strong>Thread-safe operations and shared state</a>
+<a class="kb-link" href="java-spring-revision-v3.html#L2-10-async-events-cache-scheduling"><strong>Spring &amp; Spring Boot · Async work →</strong>Executors and application-level boundaries</a>
+</div></div></section>
 <section class="card" id="L1-mental-map" data-title="mental map"><h2>Mental Map</h2>
 <blockquote><strong>Remember:</strong> Keep three things apart. The <em>task</em> (<code>Runnable</code>/<code>Callable</code>) says what to do. The <em>runner</em> (<code>Thread</code>/<code>ExecutorService</code>) decides who does it and when. The <em>result</em> (<code>Future</code>/<code>CompletableFuture</code>) is how you get the outcome. Almost every concurrency API and design choice follows from that separation.</blockquote>
 <p>Java concurrency in 8 areas. Place any class or interview question in one area first, then go to its Level 2 section.</p>
@@ -246,6 +304,8 @@ public class OneMinuteRecall {
 <div class="twrap"><table><thead><tr><th>Workload</th><th>Bottleneck</th><th>Tool</th><th>Number of threads</th></tr></thead><tbody><tr><td>I/O-bound (HTTP, DB, Kafka)</td><td>Cost of a waiting thread</td><td>Virtual threads</td><td>One per task, many thousands</td></tr><tr><td>CPU-bound (compute, transform)</td><td>Cores</td><td>ForkJoinPool / bounded platform pool</td><td>≈ number of cores</td></tr><tr><td>Async composition</td><td>Expressing dependencies</td><td>CompletableFuture (on an explicit executor)</td><td>Whatever the executor provides</td></tr><tr><td>Shared mutable state</td><td>Correctness</td><td>Locks, atomics, immutability</td><td>Not a threading choice at all</td></tr></tbody></table></div>
 <div class="callout trap"><strong>Second most important distinction</strong><code>volatile</code> = visibility. Locks/atomics = atomicity. Using one when you need the other is the most common concurrency bug in code reviews.</div>
 </section></div><div class="level" id="level2"><h2 style="margin:4px 2px 14px">Level 2 · Reconstruct · 30 min</h2>
+<a class="kb-return" href="#L1-quick-revision">← Quick Revision</a>
+
 <p class="lead">Purpose: reconstruct. Each topic goes intuition → why/what/how/when → a naive version → a better version → pitfalls → rules of thumb. Read one topic end to end before you move on.</p>
 <section class="card" id="L2-1-thread-fundamentals" data-title="1. thread fundamentals"><h2>1. Thread Fundamentals</h2>
 <blockquote><strong>Remember:</strong> A <code>Thread</code> <em>runs</em> work and a <code>Runnable</code> <em>is</em> the work. In <code>new Thread(orderTask)</code>, the thread is the worker and <code>OrderTask</code> is the job sheet. <code>start()</code> begins a new execution path. <code>run()</code> is only an ordinary method call on the current thread. Because the task is kept apart from the thread, the same task can run on a raw thread, in a pool, on a virtual thread, or directly inside a unit test, with no changes.</blockquote>
@@ -1729,6 +1789,8 @@ Parent scope
 
 <p class="related">Related: <a href="#L3-17-coordination-utilities">Coordination utilities in depth</a> · <a href="#L3-16-aqs-locksupport-custom-synchronizers">AQS (what they are built on)</a> · <a href="#L3-18-concurrent-collections">Concurrent collections &amp; queues</a> · <a href="#L3-19-threadlocal-scopedvalue-context">ThreadLocal / ScopedValue</a> · <a href="#L3-20-structured-concurrency">Structured concurrency</a> · <a href="java-kafka-revision-v3.html">Kafka (durable producer–consumer)</a></p>
 </section></div><div class="level" id="level3"><h2 style="margin:4px 2px 14px">Level 3 · Master · Deep dive</h2>
+<a class="kb-return" href="#L1-quick-revision">← Quick Revision</a>
+
 <p class="lead">Purpose: master. Internals, JDK source behaviour, production troubleshooting, version history and senior interview questions. Use it when you implement, debug or tune.</p>
 <section class="card" id="L3-8-thread-internals-lifecycle" data-title="8 thread internals & lifecycle"><h2>8 Thread Internals &amp; Lifecycle</h2>
 
@@ -5022,4 +5084,30 @@ document.getElementById('search').addEventListener('input',e=>{
  if(q){levels.forEach(l=>l.classList.add('on'));}else{show(document.querySelector('.tab.on').dataset.l);}
 });
 document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200);});
+
+/* Keep sidebar and anchor offsets aligned with the actual header height. */
+(() => {
+ const header=document.querySelector('header');
+ const updateOffset=()=>document.documentElement.style.setProperty('--kb-sticky-top',(header.getBoundingClientRect().height+12)+'px');
+ updateOffset();
+ if('ResizeObserver' in window)new ResizeObserver(updateOffset).observe(header);
+ const mark=()=>{const id=decodeURIComponent(location.hash.slice(1));document.querySelectorAll('nav a[data-t]').forEach(a=>{if(a.dataset.t===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});};
+ window.addEventListener('hashchange',mark);
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('nav a[data-t],.kb-recall a[href^="#"],.kb-return');
+   if(!a)return;
+   const id=a.dataset.t||a.getAttribute('href').slice(1);
+   const target=document.getElementById(id);
+   if(!target)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   const search=document.getElementById('search');
+   if(search.value){search.value=''; document.querySelectorAll('.card.hidden').forEach(c=>c.classList.remove('hidden'));}
+   show(target.closest('.level').id.slice(5),true);
+   history.replaceState(null,'','#'+id);
+   mark();
+   requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+ },true);
+ mark();
+})();
+
 </script></body></html>

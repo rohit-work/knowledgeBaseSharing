@@ -58,13 +58,71 @@ h3{border-left:3px solid var(--acc);padding-left:8px}
 @media print{details.qa{break-inside:avoid}details.qa>*{display:block}}
 :not(pre)>code{overflow-wrap:anywhere}
 .twrap code{overflow-wrap:normal}
+
+/* Knowledge Base: consistent, self-contained guide styling */
+:root{--kb-accent:#0f766e;--kb-accent-ink:#fff;--kb-soft:#e7f4f1;--kb-edge:#c2ded8;--kb-title:#143b3d}
+@media(prefers-color-scheme:dark){:root{--kb-accent:#5eead4;--kb-accent-ink:#092e29;--kb-soft:#152c2b;--kb-edge:#31534e;--kb-title:#ccfbf1}}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{box-shadow:0 1px 6px #00000008;padding:10px 22px 12px}
+header h1{font-size:20px;letter-spacing:-.025em;margin-bottom:7px}
+header .sub{letter-spacing:normal}
+.kb-back{display:inline-flex;align-items:center;gap:5px;color:var(--kb-accent);font-size:12px;font-weight:650;text-decoration:none;margin-bottom:4px}
+.kb-back:hover{text-decoration:underline}
+.tab{border-radius:8px;padding:7px 12px;transition:background .12s}
+.tab.on{background:var(--kb-accent);border-color:var(--kb-accent);color:var(--kb-accent-ink)}
+#search{border-radius:8px}
+.wrap{max-width:1380px;gap:24px;padding:22px 24px 60px}
+nav{top:var(--kb-sticky-top,125px);max-height:calc(100dvh - var(--kb-sticky-top,125px) - 20px);flex:0 0 230px;line-height:1.45}
+nav strong{display:block;font-size:12px;letter-spacing:.035em;color:var(--mut);padding:0 8px 8px}
+nav a{padding:7px 9px;border-radius:6px}
+nav a[data-t="L1-quick-revision"]{font-weight:700;background:var(--kb-soft);color:var(--kb-accent);margin-bottom:5px}
+nav a[aria-current="location"]{background:var(--kb-soft);color:var(--kb-accent);font-weight:650}
+.card{border-radius:10px;scroll-margin-top:calc(var(--kb-sticky-top,125px) + 8px)}
+.level > h2{color:var(--kb-title)}
+.card h2{color:var(--kb-title);font-size:22px;border-bottom:1px solid var(--line);letter-spacing:-.015em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--kb-accent);outline-offset:3px}
+.kb-recall{border-top:3px solid var(--kb-accent);padding:20px 23px}
+#L1-mental-map table td:first-child{font-weight:600;color:var(--acc2);white-space:nowrap}
+.kb-recall h2{border:none;margin:0;padding:0;color:var(--kb-title);font-size:25px}
+.kb-recall .kb-intro{font-size:14px;color:var(--mut);margin:3px 0 17px}
+.kb-group-title{border:0;padding:0;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;margin:18px 0 5px}
+.kb-recall-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.kb-recall-list li{margin:0;display:grid;grid-template-columns:minmax(125px,25%) 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.kb-recall-list a{font-weight:670;text-decoration:none;color:var(--kb-accent)}
+.kb-recall-list a:hover{text-decoration:underline}
+.kb-recall-list a::after{content:" →";font-size:11px}
+.kb-connections{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.kb-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.kb-link{display:block;background:var(--kb-soft);border:1px solid var(--kb-edge);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.45}
+.kb-link strong{display:block;color:var(--kb-accent);font-size:13px;margin-bottom:3px}
+.kb-link:hover{border-color:var(--kb-accent);text-decoration:none}
+.kb-return{font-size:13px;color:var(--kb-accent);font-weight:650;text-decoration:none;display:inline-block;margin-bottom:12px}
+@media(max-width:820px){header{padding:9px 12px}.wrap{padding:14px 12px 40px;gap:10px;flex-direction:column}nav{display:block;position:static;flex:auto;width:100%;max-height:145px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--card)}nav.hidden{display:none}main{width:100%}.card{padding:15px}.kb-links{grid-template-columns:1fr}.kb-recall-list li{grid-template-columns:1fr;gap:2px;padding:8px 0}header .sub{display:block;font-size:11px}.tab{font-size:12px;padding:6px 8px}#search{flex:1;min-width:120px}.kb-recall h2{font-size:22px}}
+@media print{header,nav,.kb-back,.kb-return{display:none!important}.wrap{display:block;padding:0}.card{break-inside:auto}}
+
 </style></head><body>
-<header><h1>Java Garbage Collection <span class="sub">Recall · Reconstruct · Master — JDK 21 LTS baseline, notes through JDK 25</span></h1>
+<header><a class="kb-back" href="../index.html">← Knowledge Base</a><h1>Java Garbage Collection <span class="sub">Recall · Reconstruct · Master — JDK 21 LTS baseline, notes through JDK 25</span></h1>
 <div class="tabs"><button class="tab on" data-l="1">Level 1 · Recall · 5 min</button><button class="tab" data-l="2">Level 2 · Reconstruct · 30 min</button><button class="tab" data-l="3">Level 3 · Master · Deep dive</button>
 <input id="search" type="search" placeholder="Search all levels"></div></header>
-<div class="wrap"><nav data-l="1" class=""><strong>Level 1 · Recall · 5 min</strong><a href="#L1-mental-map" data-t="L1-mental-map">Mental Map</a><a href="#L1-fundamental-model" data-t="L1-fundamental-model">Fundamental Model</a><a href="#L1-collector-family-tree" data-t="L1-collector-family-tree">Collector Family Tree</a><a href="#L1-what-collector-when" data-t="L1-what-collector-when">What Collector When</a><a href="#L1-essential-flags-commands-one-minute-recall" data-t="L1-essential-flags-commands-one-minute-recall">Essential Flags &amp; Commands — One-Minute Recall</a><a href="#L1-key-identifiers" data-t="L1-key-identifiers">Key Identifiers</a><a href="#L1-the-most-important-distinction" data-t="L1-the-most-important-distinction">The Most Important Distinction</a></nav><nav data-l="2" class="hidden"><strong>Level 2 · Reconstruct · 30 min</strong><a href="#L2-1-founding-ideas-reachability" data-t="L2-1-founding-ideas-reachability">1. Founding Ideas &amp; Reachability</a><a href="#L2-2-allocation-generations-the-process" data-t="L2-2-allocation-generations-the-process">2. Allocation, Generations &amp; The Process</a><a href="#L2-3-heap-space-references-metaspace" data-t="L2-3-heap-space-references-metaspace">3. Heap Space, References &amp; Metaspace</a><a href="#L2-4-serial-parallel-g1" data-t="L2-4-serial-parallel-g1">4. Serial, Parallel &amp; G1</a><a href="#L2-5-zgc-shenandoah-epsilon" data-t="L2-5-zgc-shenandoah-epsilon">5. ZGC, Shenandoah &amp; Epsilon</a><a href="#L2-6-tuning-heap-sizing-pause-goals-logs" data-t="L2-6-tuning-heap-sizing-pause-goals-logs">6. Tuning: Heap Sizing, Pause Goals &amp; Logs</a><a href="#L2-7-choosing-a-collector" data-t="L2-7-choosing-a-collector">7. Choosing a Collector</a></nav><nav data-l="3" class="hidden"><strong>Level 3 · Master · Deep dive</strong><a href="#L3-1-reachability-roots-object-lifecycle-internals" data-t="L3-1-reachability-roots-object-lifecycle-internals">1 Reachability, Roots &amp; Object Lifecycle Internals</a><a href="#L3-2-allocation-tlabs-escape-analysis" data-t="L3-2-allocation-tlabs-escape-analysis">2 Allocation, TLABs &amp; Escape Analysis</a><a href="#L3-3-generations-promotion-minor-major-full" data-t="L3-3-generations-promotion-minor-major-full">3 Generations, Promotion &amp; Minor/Major/Full</a><a href="#L3-4-mark-sweep-compact-evacuate-phases" data-t="L3-4-mark-sweep-compact-evacuate-phases">4 Mark Sweep Compact Evacuate Phases</a><a href="#L3-5-write-barriers-card-tables-remembered-sets" data-t="L3-5-write-barriers-card-tables-remembered-sets">5 Write Barriers, Card Tables &amp; Remembered Sets</a><a href="#L3-6-stop-the-world-vs-concurrent-marking" data-t="L3-6-stop-the-world-vs-concurrent-marking">6 Stop-the-World vs Concurrent Marking</a><a href="#L3-7-heap-layout-region-based-heaps" data-t="L3-7-heap-layout-region-based-heaps">7 Heap Layout &amp; Region-Based Heaps</a><a href="#L3-8-references-weak-soft-phantom" data-t="L3-8-references-weak-soft-phantom">8 References Weak Soft Phantom</a><a href="#L3-9-metaspace-direct-memory-off-heap" data-t="L3-9-metaspace-direct-memory-off-heap">9 Metaspace, Direct Memory &amp; Off-Heap</a><a href="#L3-g1-internals-regions-garbage-first" data-t="L3-g1-internals-regions-garbage-first">G1 Internals Regions &amp; Garbage-First</a><a href="#L3-zgc-shenandoah-concurrent-relocation" data-t="L3-zgc-shenandoah-concurrent-relocation">ZGC &amp; Shenandoah Concurrent Relocation</a><a href="#L3-serial-parallel-epsilon-collector-history" data-t="L3-serial-parallel-epsilon-collector-history">Serial Parallel Epsilon &amp; Collector History</a><a href="#L3-heap-sizing-allocation-rate-pause-goals" data-t="L3-heap-sizing-allocation-rate-pause-goals">Heap Sizing Allocation Rate &amp; Pause Goals</a><a href="#L3-gc-logs-diagnostics-commands" data-t="L3-gc-logs-diagnostics-commands">GC Logs &amp; Diagnostics Commands</a><a href="#L3-memory-leaks-heap-dump-analysis" data-t="L3-memory-leaks-heap-dump-analysis">Memory Leaks &amp; Heap Dump Analysis</a><a href="#L3-outofmemoryerror-types" data-t="L3-outofmemoryerror-types">OutOfMemoryError Types</a><a href="#L3-evolution-latest-trends" data-t="L3-evolution-latest-trends">Evolution &amp; Latest Trends</a><a href="#L3-senior-interview-questions-traps" data-t="L3-senior-interview-questions-traps">Senior Interview Questions &amp; Traps</a></nav><main>
+<div class="wrap"><nav data-l="1" class=""><strong>Level 1 · Recall · 5 min</strong><a href="#L1-quick-revision" data-t="L1-quick-revision">Quick Revision</a><a href="#L1-mental-map" data-t="L1-mental-map">Mental Map</a><a href="#L1-fundamental-model" data-t="L1-fundamental-model">Fundamental Model</a><a href="#L1-collector-family-tree" data-t="L1-collector-family-tree">Collector Family Tree</a><a href="#L1-what-collector-when" data-t="L1-what-collector-when">What Collector When</a><a href="#L1-essential-flags-commands-one-minute-recall" data-t="L1-essential-flags-commands-one-minute-recall">Essential Flags &amp; Commands — One-Minute Recall</a><a href="#L1-key-identifiers" data-t="L1-key-identifiers">Key Identifiers</a><a href="#L1-the-most-important-distinction" data-t="L1-the-most-important-distinction">The Most Important Distinction</a></nav><nav data-l="2" class="hidden"><strong>Level 2 · Reconstruct · 30 min</strong><a href="#L2-1-founding-ideas-reachability" data-t="L2-1-founding-ideas-reachability">1. Founding Ideas &amp; Reachability</a><a href="#L2-2-allocation-generations-the-process" data-t="L2-2-allocation-generations-the-process">2. Allocation, Generations &amp; The Process</a><a href="#L2-3-heap-space-references-metaspace" data-t="L2-3-heap-space-references-metaspace">3. Heap Space, References &amp; Metaspace</a><a href="#L2-4-serial-parallel-g1" data-t="L2-4-serial-parallel-g1">4. Serial, Parallel &amp; G1</a><a href="#L2-5-zgc-shenandoah-epsilon" data-t="L2-5-zgc-shenandoah-epsilon">5. ZGC, Shenandoah &amp; Epsilon</a><a href="#L2-6-tuning-heap-sizing-pause-goals-logs" data-t="L2-6-tuning-heap-sizing-pause-goals-logs">6. Tuning: Heap Sizing, Pause Goals &amp; Logs</a><a href="#L2-7-choosing-a-collector" data-t="L2-7-choosing-a-collector">7. Choosing a Collector</a></nav><nav data-l="3" class="hidden"><strong>Level 3 · Master · Deep dive</strong><a href="#L3-1-reachability-roots-object-lifecycle-internals" data-t="L3-1-reachability-roots-object-lifecycle-internals">1 Reachability, Roots &amp; Object Lifecycle Internals</a><a href="#L3-2-allocation-tlabs-escape-analysis" data-t="L3-2-allocation-tlabs-escape-analysis">2 Allocation, TLABs &amp; Escape Analysis</a><a href="#L3-3-generations-promotion-minor-major-full" data-t="L3-3-generations-promotion-minor-major-full">3 Generations, Promotion &amp; Minor/Major/Full</a><a href="#L3-4-mark-sweep-compact-evacuate-phases" data-t="L3-4-mark-sweep-compact-evacuate-phases">4 Mark Sweep Compact Evacuate Phases</a><a href="#L3-5-write-barriers-card-tables-remembered-sets" data-t="L3-5-write-barriers-card-tables-remembered-sets">5 Write Barriers, Card Tables &amp; Remembered Sets</a><a href="#L3-6-stop-the-world-vs-concurrent-marking" data-t="L3-6-stop-the-world-vs-concurrent-marking">6 Stop-the-World vs Concurrent Marking</a><a href="#L3-7-heap-layout-region-based-heaps" data-t="L3-7-heap-layout-region-based-heaps">7 Heap Layout &amp; Region-Based Heaps</a><a href="#L3-8-references-weak-soft-phantom" data-t="L3-8-references-weak-soft-phantom">8 References Weak Soft Phantom</a><a href="#L3-9-metaspace-direct-memory-off-heap" data-t="L3-9-metaspace-direct-memory-off-heap">9 Metaspace, Direct Memory &amp; Off-Heap</a><a href="#L3-g1-internals-regions-garbage-first" data-t="L3-g1-internals-regions-garbage-first">G1 Internals Regions &amp; Garbage-First</a><a href="#L3-zgc-shenandoah-concurrent-relocation" data-t="L3-zgc-shenandoah-concurrent-relocation">ZGC &amp; Shenandoah Concurrent Relocation</a><a href="#L3-serial-parallel-epsilon-collector-history" data-t="L3-serial-parallel-epsilon-collector-history">Serial Parallel Epsilon &amp; Collector History</a><a href="#L3-heap-sizing-allocation-rate-pause-goals" data-t="L3-heap-sizing-allocation-rate-pause-goals">Heap Sizing Allocation Rate &amp; Pause Goals</a><a href="#L3-gc-logs-diagnostics-commands" data-t="L3-gc-logs-diagnostics-commands">GC Logs &amp; Diagnostics Commands</a><a href="#L3-memory-leaks-heap-dump-analysis" data-t="L3-memory-leaks-heap-dump-analysis">Memory Leaks &amp; Heap Dump Analysis</a><a href="#L3-outofmemoryerror-types" data-t="L3-outofmemoryerror-types">OutOfMemoryError Types</a><a href="#L3-evolution-latest-trends" data-t="L3-evolution-latest-trends">Evolution &amp; Latest Trends</a><a href="#L3-senior-interview-questions-traps" data-t="L3-senior-interview-questions-traps">Senior Interview Questions &amp; Traps</a></nav><main>
 <div class="level on" id="level1"><h2 style="margin:4px 2px 14px">Level 1 · Recall · 5 min</h2>
 <p class="lead">Recall: the whole GC picture on a few screens — mental map, collector choice, must-know flags and the distinctions interviewers probe. Read top to bottom before an interview or incident.</p>
+
+<section class="card kb-recall" id="L1-quick-revision" data-title="Quick Revision — Topic by Topic"><h2>Quick Revision — Topic by Topic</h2><p class="kb-intro">Scan the short cues below. Open any topic to reconstruct the explanation and code in Level 2.</p>
+<ul class="kb-recall-list">
+<li><a href="#L2-1-founding-ideas-reachability">Reachability</a><span>GC reclaims unreachable objects, not unused variables; roots define the live object graph.</span></li>
+<li><a href="#L2-2-allocation-generations-the-process">Allocation &amp; generations</a><span>Most objects die young; survivors age and may promote. Actual layout depends on collector.</span></li>
+<li><a href="#L2-3-heap-space-references-metaspace">Heap &amp; references</a><span>Heap holds objects; metaspace holds class metadata. Weak/soft/phantom references alter reachability behavior.</span></li>
+<li><a href="#L2-4-serial-parallel-g1">Serial, Parallel &amp; G1</a><span>Serial minimizes machinery, Parallel targets throughput, G1 balances throughput and pause goals with regions.</span></li>
+<li><a href="#L2-5-zgc-shenandoah-epsilon">ZGC, Shenandoah &amp; Epsilon</a><span>ZGC/Shenandoah emphasize concurrent low-pause collection; Epsilon does not reclaim memory.</span></li>
+<li><a href="#L2-6-tuning-heap-sizing-pause-goals-logs">Tuning &amp; diagnostics</a><span>Measure allocation, live set, pauses and GC logs before tuning. Pause goals are targets, not guarantees.</span></li>
+<li><a href="#L2-7-choosing-a-collector">Collector selection</a><span>Start from latency, throughput and memory constraints; benchmark realistic workload and failure behavior.</span></li>
+</ul>
+<div class="kb-connections"><h3 class="kb-group-title">Connect the concepts</h3><div class="kb-links">
+<a class="kb-link" href="java-collections-revision-v4.html#L2-6-choosing-contracts"><strong>Collections · Collection choice →</strong>Object layout and memory footprint</a>
+<a class="kb-link" href="java-threading-revision-v5.html#L2-5-virtual-threads"><strong>Threads &amp; Concurrency · Virtual threads →</strong>Thread state, stacks and allocation</a>
+<a class="kb-link" href="java-spring-revision-v3.html#L2-6-spring-data-jpa-hibernate-essentials"><strong>Spring &amp; Spring Boot · Persistence context →</strong>Managed entity lifetime and memory retention</a>
+</div></div></section>
 <section class="card" id="L1-mental-map" data-title="mental map"><h2>Mental Map</h2>
 <blockquote><strong>Remember:</strong> Two ideas drive all of garbage collection. An object is alive if a path from a GC root reaches it, and most objects die young. Everything else is engineering on top of those two ideas: generations, regions, barriers, and picking the collector that fits your budget for pause time, throughput and memory.</blockquote>
 <ul><li><strong>Memory hook:</strong> Think of a city. The nursery is cleaned every day, the retirement home only occasionally. Anything still wired to the power grid (a root) can't be thrown away, however old and useless it looks.</li><li><strong>Running example (used in all three levels):</strong> <code>checkout-api</code> is a Spring Boot checkout service. Live set 1.0 GB, allocation rate 200 MB/s, heap 4 GB in a 6 GB container, G1 pause goal 200 ms. It has a static <code>SessionCache.CACHE</code>, <code>OrderRequest</code> DTOs that die in Eden, one 1.5 MB humongous <code>byte[]</code>, pid 4242, a rotating <code>gc.log</code>, and heap dumps in <code>/var/dumps</code>.</li></ul>
@@ -270,6 +328,8 @@ jstat -gcutil 4242 1000 10</code></pre>
 </tbody></table></div>
 <p class="related">Related: <a href="#L2-4-serial-parallel-g1">L2·4 Serial, Parallel, G1</a> · <a href="#L2-5-zgc-shenandoah-epsilon">L2·5 ZGC &amp; Shenandoah</a> · <a href="#L3-6-stop-the-world-vs-concurrent-marking">L3·6 STW vs concurrent</a></p>
 </section></div><div class="level" id="level2"><h2 style="margin:4px 2px 14px">Level 2 · Reconstruct · 30 min</h2>
+<a class="kb-return" href="#L1-quick-revision">← Quick Revision</a>
+
 <p class="lead">Reconstruct: each topic goes intuition → why/what/how → mechanism → bad vs better → pitfalls → rules of thumb. Read one section at a time and try to explain it aloud before moving on.</p>
 <section class="card" id="L2-1-founding-ideas-reachability" data-title="1. founding ideas &amp; reachability"><h2>1. Founding Ideas &amp; Reachability</h2>
 <blockquote><strong>Remember:</strong> The GC doesn't ask who <em>owns</em> an object. It asks whether a path from a root reaches it. An object hanging off a static collection like <code>SessionCache.CACHE</code> stays alive forever, useful or not. Cut the path and it becomes garbage. Keep the path and the leak is yours, not the GC's.</blockquote>
@@ -1390,6 +1450,8 @@ Pick two corners well; the third is what you pay.</code></pre>
 <p><strong>Senior nuance:</strong> Start from the default, state the budget in numbers (pause SLO, heap, cores, container limit), and switch collectors only when GC logs under representative load prove the default misses that budget.</p>
 <p class="related">Related: <a href="#L1-what-collector-when">L1 What collector when</a> · <a href="#L2-4-serial-parallel-g1">L2·4 Serial/Parallel/G1</a> · <a href="#L2-5-zgc-shenandoah-epsilon">L2·5 ZGC/Shenandoah</a> · <a href="#L3-heap-sizing-allocation-rate-pause-goals">L3 Heap sizing</a></p>
 </section></div><div class="level" id="level3"><h2 style="margin:4px 2px 14px">Level 3 · Master · Deep dive</h2>
+<a class="kb-return" href="#L1-quick-revision">← Quick Revision</a>
+
 <p class="lead">Master: internals, barriers, regions, logs, heap-dump and OOM playbooks, history, and a senior interview bank. Use it when tuning, debugging production, or preparing for deep technical rounds.</p>
 <section class="card" id="L3-1-reachability-roots-object-lifecycle-internals" data-title="1 reachability, roots &amp; object lifecycle internals"><h2>1 Reachability, Roots &amp; Object Lifecycle Internals</h2>
 <blockquote><strong>Remember:</strong> Alive means there is a path from a root. In <code>checkout-api</code>, <code>SessionCache.CACHE</code> is static, so its entries are connected to a root, while the <code>a</code>/<code>b</code> cycle has no path and is garbage. Scope is not lifetime: the JIT may treat an object as dead right after its last use.</blockquote>
@@ -3534,4 +3596,30 @@ if(location.hash.length>1)goTo(decodeURIComponent(location.hash.slice(1)));
 window.addEventListener('hashchange',()=>goTo(decodeURIComponent(location.hash.slice(1))));
 document.querySelectorAll('main a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);goTo(id);}));
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('details.qa').forEach(d=>{d.open=!!q&&d.textContent.toLowerCase().includes(q);});});
+
+/* Keep sidebar and anchor offsets aligned with the actual header height. */
+(() => {
+ const header=document.querySelector('header');
+ const updateOffset=()=>document.documentElement.style.setProperty('--kb-sticky-top',(header.getBoundingClientRect().height+12)+'px');
+ updateOffset();
+ if('ResizeObserver' in window)new ResizeObserver(updateOffset).observe(header);
+ const mark=()=>{const id=decodeURIComponent(location.hash.slice(1));document.querySelectorAll('nav a[data-t]').forEach(a=>{if(a.dataset.t===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});};
+ window.addEventListener('hashchange',mark);
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('nav a[data-t],.kb-recall a[href^="#"],.kb-return');
+   if(!a)return;
+   const id=a.dataset.t||a.getAttribute('href').slice(1);
+   const target=document.getElementById(id);
+   if(!target)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   const search=document.getElementById('search');
+   if(search.value){search.value=''; document.querySelectorAll('.card.hidden').forEach(c=>c.classList.remove('hidden'));}
+   show(target.closest('.level').id.slice(5),true);
+   history.replaceState(null,'','#'+id);
+   mark();
+   requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+ },true);
+ mark();
+})();
+
 </script></body></html>

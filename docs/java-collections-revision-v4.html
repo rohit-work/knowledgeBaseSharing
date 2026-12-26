@@ -58,12 +58,69 @@ h3{border-left:3px solid var(--acc);padding-left:8px}
 @media print{details.qa{break-inside:avoid}details.qa>*{display:block}}
 
 :not(pre)>code{overflow-wrap:anywhere}.twrap code{overflow-wrap:normal}
+
+/* Knowledge Base: consistent, self-contained guide styling */
+:root{--kb-accent:#0f766e;--kb-accent-ink:#fff;--kb-soft:#e7f4f1;--kb-edge:#c2ded8;--kb-title:#143b3d}
+@media(prefers-color-scheme:dark){:root{--kb-accent:#5eead4;--kb-accent-ink:#092e29;--kb-soft:#152c2b;--kb-edge:#31534e;--kb-title:#ccfbf1}}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{box-shadow:0 1px 6px #00000008;padding:10px 22px 12px}
+header h1{font-size:20px;letter-spacing:-.025em;margin-bottom:7px}
+header .sub{letter-spacing:normal}
+.kb-back{display:inline-flex;align-items:center;gap:5px;color:var(--kb-accent);font-size:12px;font-weight:650;text-decoration:none;margin-bottom:4px}
+.kb-back:hover{text-decoration:underline}
+.tab{border-radius:8px;padding:7px 12px;transition:background .12s}
+.tab.on{background:var(--kb-accent);border-color:var(--kb-accent);color:var(--kb-accent-ink)}
+#search{border-radius:8px}
+.wrap{max-width:1380px;gap:24px;padding:22px 24px 60px}
+nav{top:var(--kb-sticky-top,125px);max-height:calc(100dvh - var(--kb-sticky-top,125px) - 20px);flex:0 0 230px;line-height:1.45}
+nav strong{display:block;font-size:12px;letter-spacing:.035em;color:var(--mut);padding:0 8px 8px}
+nav a{padding:7px 9px;border-radius:6px}
+nav a[data-t="L1-quick-revision"]{font-weight:700;background:var(--kb-soft);color:var(--kb-accent);margin-bottom:5px}
+nav a[aria-current="location"]{background:var(--kb-soft);color:var(--kb-accent);font-weight:650}
+.card{border-radius:10px;scroll-margin-top:calc(var(--kb-sticky-top,125px) + 8px)}
+.level > h2{color:var(--kb-title)}
+.card h2{color:var(--kb-title);font-size:22px;border-bottom:1px solid var(--line);letter-spacing:-.015em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--kb-accent);outline-offset:3px}
+.kb-recall{border-top:3px solid var(--kb-accent);padding:20px 23px}
+#L1-mental-map table td:first-child{font-weight:600;color:var(--acc2);white-space:nowrap}
+.kb-recall h2{border:none;margin:0;padding:0;color:var(--kb-title);font-size:25px}
+.kb-recall .kb-intro{font-size:14px;color:var(--mut);margin:3px 0 17px}
+.kb-group-title{border:0;padding:0;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;margin:18px 0 5px}
+.kb-recall-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.kb-recall-list li{margin:0;display:grid;grid-template-columns:minmax(125px,25%) 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.kb-recall-list a{font-weight:670;text-decoration:none;color:var(--kb-accent)}
+.kb-recall-list a:hover{text-decoration:underline}
+.kb-recall-list a::after{content:" →";font-size:11px}
+.kb-connections{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.kb-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.kb-link{display:block;background:var(--kb-soft);border:1px solid var(--kb-edge);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.45}
+.kb-link strong{display:block;color:var(--kb-accent);font-size:13px;margin-bottom:3px}
+.kb-link:hover{border-color:var(--kb-accent);text-decoration:none}
+.kb-return{font-size:13px;color:var(--kb-accent);font-weight:650;text-decoration:none;display:inline-block;margin-bottom:12px}
+@media(max-width:820px){header{padding:9px 12px}.wrap{padding:14px 12px 40px;gap:10px;flex-direction:column}nav{display:block;position:static;flex:auto;width:100%;max-height:145px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--card)}nav.hidden{display:none}main{width:100%}.card{padding:15px}.kb-links{grid-template-columns:1fr}.kb-recall-list li{grid-template-columns:1fr;gap:2px;padding:8px 0}header .sub{display:block;font-size:11px}.tab{font-size:12px;padding:6px 8px}#search{flex:1;min-width:120px}.kb-recall h2{font-size:22px}}
+@media print{header,nav,.kb-back,.kb-return{display:none!important}.wrap{display:block;padding:0}.card{break-inside:auto}}
+
 </style></head><body>
-<header><h1>Java Collections <span class="sub">Recall · Reconstruct · Master — Java 21 baseline, Java 22–25 notes marked</span></h1>
+<header><a class="kb-back" href="../index.html">← Knowledge Base</a><h1>Java Collections <span class="sub">Recall · Reconstruct · Master — Java 21 baseline, Java 22–25 notes marked</span></h1>
 <div class="tabs"><button class="tab on" data-l="1">Level 1 · Recall · 5 min</button><button class="tab" data-l="2">Level 2 · Reconstruct · 30 min</button><button class="tab" data-l="3">Level 3 · Master · Deep dive</button>
 <input id="search" type="search" placeholder="Search all levels"></div></header>
-<div class="wrap"><nav data-l="1" class=""><strong>Level 1 · Recall · 5 min</strong><a href="#L1-mental-map" data-t="L1-mental-map">Mental Map</a><a href="#L1-fundamental-model" data-t="L1-fundamental-model">Fundamental Model</a><a href="#L1-class-hierarchy-at-a-glance" data-t="L1-class-hierarchy-at-a-glance">Class Hierarchy at a Glance</a><a href="#L1-what-should-i-use-and-when" data-t="L1-what-should-i-use-and-when">What Should I Use and When</a><a href="#L1-complexity-cheat-table" data-t="L1-complexity-cheat-table">Complexity Cheat Table</a><a href="#L1-essential-code-one-minute-recall" data-t="L1-essential-code-one-minute-recall">Essential Code — One-Minute Recall</a><a href="#L1-key-identifiers" data-t="L1-key-identifiers">Key Identifiers</a><a href="#L1-yaad-rakho-16-concepts-ek-nazar" data-t="L1-yaad-rakho-16-concepts-ek-nazar">Remember — 16 Concepts at a Glance</a></nav><nav data-l="2" class="hidden"><strong>Level 2 · Reconstruct · 30 min</strong><a href="#L2-1-lists-legacy" data-t="L2-1-lists-legacy">1. Lists &amp; Legacy</a><a href="#L2-2-sets-hashing" data-t="L2-2-sets-hashing">2. Sets &amp; Hashing</a><a href="#L2-3-maps" data-t="L2-3-maps">3. Maps</a><a href="#L2-4-queues-heaps" data-t="L2-4-queues-heaps">4. Queues &amp; Heaps</a><a href="#L2-5-concurrent-collections" data-t="L2-5-concurrent-collections">5. Concurrent Collections</a><a href="#L2-6-choosing-contracts" data-t="L2-6-choosing-contracts">6. Choosing &amp; Contracts</a></nav><nav data-l="3" class="hidden"><strong>Level 3 · Master · Deep dive</strong><a href="#L3-1-contracts-deep-dive" data-t="L3-1-contracts-deep-dive">1 Contracts Deep Dive</a><a href="#L3-2-arraylist-linkedlist-internals" data-t="L3-2-arraylist-linkedlist-internals">2 ArrayList &amp; LinkedList Internals</a><a href="#L3-3-hashing-hashset-internals" data-t="L3-3-hashing-hashset-internals">3 Hashing &amp; HashSet Internals</a><a href="#L3-4-hashmap-internals-end-to-end" data-t="L3-4-hashmap-internals-end-to-end">4 HashMap Internals End to End</a><a href="#L3-5-linkedhashmap-lru-cache" data-t="L3-5-linkedhashmap-lru-cache">5 LinkedHashMap &amp; LRU Cache</a><a href="#L3-6-treemap-sorted-sets-specialist-maps" data-t="L3-6-treemap-sorted-sets-specialist-maps">6 TreeMap, Sorted Sets &amp; Specialist Maps</a><a href="#L3-7-computeifabsent-merge-putifabsent" data-t="L3-7-computeifabsent-merge-putifabsent">7 computeIfAbsent, merge, putIfAbsent</a><a href="#L3-1-priorityqueue-binary-heap-internals" data-t="L3-1-priorityqueue-binary-heap-internals">1 PriorityQueue &amp; Binary Heap Internals</a><a href="#L3-2-queues-deques-blockingqueues" data-t="L3-2-queues-deques-blockingqueues">2 Queues, Deques &amp; BlockingQueues</a><a href="#L3-3-concurrenthashmap-internals" data-t="L3-3-concurrenthashmap-internals">3 ConcurrentHashMap Internals</a><a href="#L3-4-copyonwrite-concurrentlinkedqueue-skip-lists" data-t="L3-4-copyonwrite-concurrentlinkedqueue-skip-lists">4 CopyOnWrite, ConcurrentLinkedQueue &amp; Skip Lists</a><a href="#L3-5-longadder-striped-counters" data-t="L3-5-longadder-striped-counters">5 LongAdder &amp; Striped Counters</a><a href="#L3-6-memory-overhead-choosing-in-production" data-t="L3-6-memory-overhead-choosing-in-production">6 Memory Overhead &amp; Choosing in Production</a><a href="#L3-7-evolution-timeline" data-t="L3-7-evolution-timeline">7 Evolution Timeline</a><a href="#L3-8-connections-how-collections-combine" data-t="L3-8-connections-how-collections-combine">8 Connections: How Collections Combine</a><a href="#L3-9-traps-table" data-t="L3-9-traps-table">9 Traps Table</a><a href="#L3-10-senior-interview-questions" data-t="L3-10-senior-interview-questions">10 Senior Interview Questions</a><a href="#L3-11-final-memory-map" data-t="L3-11-final-memory-map">11 Final Memory Map</a></nav><main><div class="level on" id="level1"><h2 style="margin:4px 2px 14px">Level 1 · Recall · 5 min</h2>
+<div class="wrap"><nav data-l="1" class=""><strong>Level 1 · Recall · 5 min</strong><a href="#L1-quick-revision" data-t="L1-quick-revision">Quick Revision</a><a href="#L1-mental-map" data-t="L1-mental-map">Mental Map</a><a href="#L1-fundamental-model" data-t="L1-fundamental-model">Fundamental Model</a><a href="#L1-class-hierarchy-at-a-glance" data-t="L1-class-hierarchy-at-a-glance">Class Hierarchy at a Glance</a><a href="#L1-what-should-i-use-and-when" data-t="L1-what-should-i-use-and-when">What Should I Use and When</a><a href="#L1-complexity-cheat-table" data-t="L1-complexity-cheat-table">Complexity Cheat Table</a><a href="#L1-essential-code-one-minute-recall" data-t="L1-essential-code-one-minute-recall">Essential Code — One-Minute Recall</a><a href="#L1-key-identifiers" data-t="L1-key-identifiers">Key Identifiers</a><a href="#L1-yaad-rakho-16-concepts-ek-nazar" data-t="L1-yaad-rakho-16-concepts-ek-nazar">Remember — 16 Concepts at a Glance</a></nav><nav data-l="2" class="hidden"><strong>Level 2 · Reconstruct · 30 min</strong><a href="#L2-1-lists-legacy" data-t="L2-1-lists-legacy">1. Lists &amp; Legacy</a><a href="#L2-2-sets-hashing" data-t="L2-2-sets-hashing">2. Sets &amp; Hashing</a><a href="#L2-3-maps" data-t="L2-3-maps">3. Maps</a><a href="#L2-4-queues-heaps" data-t="L2-4-queues-heaps">4. Queues &amp; Heaps</a><a href="#L2-5-concurrent-collections" data-t="L2-5-concurrent-collections">5. Concurrent Collections</a><a href="#L2-6-choosing-contracts" data-t="L2-6-choosing-contracts">6. Choosing &amp; Contracts</a></nav><nav data-l="3" class="hidden"><strong>Level 3 · Master · Deep dive</strong><a href="#L3-1-contracts-deep-dive" data-t="L3-1-contracts-deep-dive">1 Contracts Deep Dive</a><a href="#L3-2-arraylist-linkedlist-internals" data-t="L3-2-arraylist-linkedlist-internals">2 ArrayList &amp; LinkedList Internals</a><a href="#L3-3-hashing-hashset-internals" data-t="L3-3-hashing-hashset-internals">3 Hashing &amp; HashSet Internals</a><a href="#L3-4-hashmap-internals-end-to-end" data-t="L3-4-hashmap-internals-end-to-end">4 HashMap Internals End to End</a><a href="#L3-5-linkedhashmap-lru-cache" data-t="L3-5-linkedhashmap-lru-cache">5 LinkedHashMap &amp; LRU Cache</a><a href="#L3-6-treemap-sorted-sets-specialist-maps" data-t="L3-6-treemap-sorted-sets-specialist-maps">6 TreeMap, Sorted Sets &amp; Specialist Maps</a><a href="#L3-7-computeifabsent-merge-putifabsent" data-t="L3-7-computeifabsent-merge-putifabsent">7 computeIfAbsent, merge, putIfAbsent</a><a href="#L3-1-priorityqueue-binary-heap-internals" data-t="L3-1-priorityqueue-binary-heap-internals">1 PriorityQueue &amp; Binary Heap Internals</a><a href="#L3-2-queues-deques-blockingqueues" data-t="L3-2-queues-deques-blockingqueues">2 Queues, Deques &amp; BlockingQueues</a><a href="#L3-3-concurrenthashmap-internals" data-t="L3-3-concurrenthashmap-internals">3 ConcurrentHashMap Internals</a><a href="#L3-4-copyonwrite-concurrentlinkedqueue-skip-lists" data-t="L3-4-copyonwrite-concurrentlinkedqueue-skip-lists">4 CopyOnWrite, ConcurrentLinkedQueue &amp; Skip Lists</a><a href="#L3-5-longadder-striped-counters" data-t="L3-5-longadder-striped-counters">5 LongAdder &amp; Striped Counters</a><a href="#L3-6-memory-overhead-choosing-in-production" data-t="L3-6-memory-overhead-choosing-in-production">6 Memory Overhead &amp; Choosing in Production</a><a href="#L3-7-evolution-timeline" data-t="L3-7-evolution-timeline">7 Evolution Timeline</a><a href="#L3-8-connections-how-collections-combine" data-t="L3-8-connections-how-collections-combine">8 Connections: How Collections Combine</a><a href="#L3-9-traps-table" data-t="L3-9-traps-table">9 Traps Table</a><a href="#L3-10-senior-interview-questions" data-t="L3-10-senior-interview-questions">10 Senior Interview Questions</a><a href="#L3-11-final-memory-map" data-t="L3-11-final-memory-map">11 Final Memory Map</a></nav><main><div class="level on" id="level1"><h2 style="margin:4px 2px 14px">Level 1 · Recall · 5 min</h2>
 <p class="lead">Recall: the whole collections map on one screen. Read top to bottom; if a line does not ring a bell, jump to its Level 2 section.</p>
+
+<section class="card kb-recall" id="L1-quick-revision" data-title="Quick Revision — Topic by Topic"><h2>Quick Revision — Topic by Topic</h2><p class="kb-intro">Scan the short cues below. Open any topic to reconstruct the explanation and code in Level 2.</p>
+<ul class="kb-recall-list">
+<li><a href="#L2-1-lists-legacy">Lists &amp; legacy</a><span>ArrayList: indexed access and amortized append; LinkedList: node traversal. Prefer ArrayDeque over legacy Stack.</span></li>
+<li><a href="#L2-2-sets-hashing">Sets &amp; hashing</a><span>HashSet relies on equals/hashCode; LinkedHashSet preserves encounter order; TreeSet uses ordering.</span></li>
+<li><a href="#L2-3-maps">Maps</a><span>HashMap hashes keys; LinkedHashMap adds encounter/access order; TreeMap provides sorted navigation.</span></li>
+<li><a href="#L2-4-queues-heaps">Queues &amp; heaps</a><span>Deque handles both ends; PriorityQueue exposes the highest-priority element, not sorted iteration.</span></li>
+<li><a href="#L2-5-concurrent-collections">Concurrent collections</a><span>ConcurrentHashMap supports concurrent operations, CopyOnWrite favors read-heavy workloads; compound workflows need coordination.</span></li>
+<li><a href="#L2-6-choosing-contracts">Choosing &amp; contracts</a><span>Choose by order, lookup, mutation and concurrency needs; distinguish backed views, copies and immutable data.</span></li>
+</ul>
+<div class="kb-connections"><h3 class="kb-group-title">Connect the concepts</h3><div class="kb-links">
+<a class="kb-link" href="java-design-patterns-revision-v11.html#L2-behavioral-iterator"><strong>Design Patterns · Iterator →</strong>Separate traversal from storage</a>
+<a class="kb-link" href="java-functional-programming-revision-v3.html#L2-6-stream-pipeline-anatomy"><strong>Functional Programming · Streams →</strong>Collection traversal as a pipeline</a>
+<a class="kb-link" href="java-threading-revision-v5.html#L2-6-java-memory-model-synchronization"><strong>Threads &amp; Concurrency · Memory model →</strong>Shared-state guarantees behind concurrent collections</a>
+</div></div></section>
 <section class="card" id="L1-mental-map" data-title="mental map"><h2>Mental Map</h2>
 <p><strong>Intuition first:</strong> every collection is a container plus a <em>promise</em>. A <code>List</code> promises to keep positions, a <code>Set</code> promises no duplicates, a <code>Map</code> promises lookup by key, and a <code>Queue</code> promises a removal order. The implementation (array, linked nodes, hash buckets, tree, heap) decides how much each promise <em>costs</em>.</p>
 <p>The framework falls into eight areas. Place any class or interview question in one area first, then go deeper.</p>
@@ -305,6 +362,8 @@ public class CollectionsRecall {
 <ul><li><strong>One question set for choosing:</strong> duplicates? order? key lookup? which end leaves first? shared between threads? Those five answers pick the collection for you.</li><li><strong>Senior insight:</strong> choosing a collection is not memorising a complexity table. It is a decision about access pattern, memory, iteration safety and failure mode.</li></ul>
 </section>
 </div><div class="level" id="level2"><h2 style="margin:4px 2px 14px">Level 2 · Reconstruct · 30 min</h2>
+<a class="kb-return" href="#L1-quick-revision">← Quick Revision</a>
+
 <p class="lead">Reconstruct: each family from intuition to contract to a naive-vs-better example. Read one family at a time; every section ends with connections to the deep dives.</p>
 <section class="card" id="L2-1-lists-legacy" data-title="1. lists &amp; legacy"><h2>1. Lists &amp; Legacy</h2>
 <p><strong>Intuition:</strong> a list is a numbered shelf. Duplicates are allowed, position matters, and you can ask for item 5 directly. The real question is what the shelf is made of: one long array (<code>ArrayList</code>) or a chain of boxes (<code>LinkedList</code>).</p>
@@ -2246,6 +2305,8 @@ public class ImmutableEventDemo {
 <p class="related">Related: <a href="#L3-1-contracts-deep-dive">contracts deep dive (L3)</a> · <a href="#L2-2-sets-hashing">hash sets &amp; the entity trap</a> · <a href="#L3-9-traps-table">traps table</a> · <a href="java-functional-programming-revision-v3.html">collectors &amp; streams</a> · <a href="java-design-patterns-revision-v11.html">Iterator, Comparator-as-Strategy</a></p>
 </section>
 </div><div class="level" id="level3"><h2 style="margin:4px 2px 14px">Level 3 · Master · Deep dive</h2>
+<a class="kb-return" href="#L1-quick-revision">← Quick Revision</a>
+
 <p class="lead">Master: internals, JDK source behaviour, production failure modes, troubleshooting and senior interview answers. Use it when you must implement, tune or debug.</p>
 <section class="card" id="L3-1-contracts-deep-dive" data-title="1 contracts deep dive"><h2>1 Contracts Deep Dive</h2>
 <h3>Deeper with the same example · Contracts</h3>
@@ -4375,4 +4436,30 @@ document.querySelectorAll('main a[href^="#"]').forEach(a=>a.addEventListener('cl
 if(location.hash)openFor(decodeURIComponent(location.hash.slice(1)));
 window.addEventListener('hashchange',()=>openFor(decodeURIComponent(location.hash.slice(1))));
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('details').forEach(d=>{if(q)d.open=d.textContent.toLowerCase().includes(q);});});
+
+/* Keep sidebar and anchor offsets aligned with the actual header height. */
+(() => {
+ const header=document.querySelector('header');
+ const updateOffset=()=>document.documentElement.style.setProperty('--kb-sticky-top',(header.getBoundingClientRect().height+12)+'px');
+ updateOffset();
+ if('ResizeObserver' in window)new ResizeObserver(updateOffset).observe(header);
+ const mark=()=>{const id=decodeURIComponent(location.hash.slice(1));document.querySelectorAll('nav a[data-t]').forEach(a=>{if(a.dataset.t===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});};
+ window.addEventListener('hashchange',mark);
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('nav a[data-t],.kb-recall a[href^="#"],.kb-return');
+   if(!a)return;
+   const id=a.dataset.t||a.getAttribute('href').slice(1);
+   const target=document.getElementById(id);
+   if(!target)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   const search=document.getElementById('search');
+   if(search.value){search.value=''; document.querySelectorAll('.card.hidden').forEach(c=>c.classList.remove('hidden'));}
+   show(target.closest('.level').id.slice(5),true);
+   history.replaceState(null,'','#'+id);
+   mark();
+   requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+ },true);
+ mark();
+})();
+
 </script></body></html>

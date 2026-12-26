@@ -1,131 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java Interview Study Materials</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 40px;
-            max-width: 700px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 15px;
-            font-size: 28px;
-        }
-        .subtitle {
-            color: #666;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-        .documents {
-            display: grid;
-            gap: 12px;
-            margin-top: 30px;
-            text-align: left;
-        }
-        .doc-link {
-            display: block;
-            padding: 15px;
-            background: #f5f5f5;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #333;
-            transition: all 0.3s;
-            border-left: 4px solid #667eea;
-        }
-        .doc-link:hover {
-            background: #667eea;
-            color: white;
-            border-left-color: #764ba2;
-            transform: translateX(5px);
-        }
-        .doc-title {
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .doc-desc {
-            font-size: 13px;
-            opacity: 0.8;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>☕ Java Interview Study Materials</h1>
-        <p class="subtitle">
-            Complete study guides with 3 learning levels: Recall (5 min), Reconstruct (30 min) and Master (deep dive).
-            All documents work offline.
-        </p>
-
-        <div class="documents">
-            <h3 style="text-align: left; color: #333; margin-top: 20px; margin-bottom: 15px;">📚 Core Java Concepts</h3>
-
-            <a href="docs/java-design-patterns-revision-v11.html" class="doc-link">
-                <div class="doc-title">🎨 Design Patterns</div>
-                <div class="doc-desc">23 Gang of Four patterns with modern Java examples</div>
-            </a>
-
-            <a href="docs/java-functional-programming-revision-v3.html" class="doc-link">
-                <div class="doc-title">λ Functional Programming</div>
-                <div class="doc-desc">Lambdas, Streams, Optionals, and functional design</div>
-            </a>
-
-            <a href="docs/java-threading-revision-v5.html" class="doc-link">
-                <div class="doc-title">⚡ Threading & Concurrency</div>
-                <div class="doc-desc">Threads, synchronization, locks, executors, memory model</div>
-            </a>
-
-            <a href="docs/java-garbage-collection-revision-v4.html" class="doc-link">
-                <div class="doc-title">🗑️ Garbage Collection</div>
-                <div class="doc-desc">GC algorithms, heap structure, tuning, troubleshooting</div>
-            </a>
-
-            <a href="docs/java-collections-revision-v4.html" class="doc-link">
-                <div class="doc-title">📦 Collections Framework</div>
-                <div class="doc-desc">Lists, Sets, Maps, Queues, concurrent data structures</div>
-            </a>
-
-            <a href="docs/java-lld-revision-v4.html" class="doc-link">
-                <div class="doc-title">🏗️ Low-Level Design</div>
-                <div class="doc-desc">15 classic system design problems with full solutions</div>
-            </a>
-
-            <h3 style="text-align: left; color: #333; margin-top: 25px; margin-bottom: 15px;">🏢 Frameworks & Distributed Systems</h3>
-
-            <a href="docs/java-spring-revision-v3.html" class="doc-link">
-                <div class="doc-title">🍃 Spring Framework</div>
-                <div class="doc-desc">Spring Boot, DI, AOP, MVC, transactions, data</div>
-            </a>
-
-            <a href="docs/java-kafka-revision-v3.html" class="doc-link">
-                <div class="doc-title">🚀 Apache Kafka</div>
-                <div class="doc-desc">Message streaming, producers, consumers, patterns</div>
-            </a>
-        </div>
-
-        <p style="margin-top: 30px; font-size: 13px; color: #999;">
-            💡 Each document has 3 levels. Start with Level 1 to recall, Level 2 to reconstruct the ideas, Level 3 to master them.
-        </p>
-
-        <p style="margin-top: 15px; font-size: 12px; color: #ccc;">
-            <a href="https://github.com/rohit-work/knowledgeBaseSharing" style="color: #667eea; text-decoration: none;">View on GitHub</a>
-        </p>
-    </div>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Java Interview Study Materials</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#f4f7f6;--surface:#fff;--ink:#183734;--mut:#536864;--edge:#d6e2df;--accent:#0f766e;--soft:#e7f4f1}
+@media(prefers-color-scheme:dark){:root{--bg:#101c1c;--surface:#182827;--ink:#eaf7f4;--mut:#a9c0bb;--edge:#34504b;--accent:#5eead4;--soft:#203d38}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.container{max-width:1160px;margin:auto;padding:50px 28px 32px}
+.site-header{padding:0 0 26px;border-bottom:1px solid var(--edge);margin-bottom:24px}
+h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.045em;line-height:1.1;margin:0 0 10px}
+.subtitle{color:var(--mut);max-width:690px;font-size:16px;margin:0}
+h2{font-size:19px;letter-spacing:-.02em;margin:26px 0 12px}
+.documents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc-card{border:1px solid var(--edge);background:var(--surface);border-radius:12px;display:flex;flex-direction:column;min-height:158px;padding:18px}
+.doc-card:hover{border-color:var(--accent)}
+.doc-title{font-size:17px;font-weight:700;margin-bottom:5px;letter-spacing:-.01em;color:var(--ink)}
+.doc-desc{font-size:13px;color:var(--mut);margin:0 0 17px;flex:1}
+.doc-actions{display:flex;gap:7px;flex-wrap:wrap}
+.doc-actions a{color:var(--accent);font-weight:650;text-decoration:none;font-size:12px;border-radius:7px;padding:7px 10px;border:1px solid var(--edge)}
+.doc-actions .quick{background:var(--soft);border-color:var(--soft)}
+.doc-actions a:hover{border-color:var(--accent);text-decoration:underline}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:16px;color:var(--mut);font-size:13px;flex-wrap:wrap}
+footer a{color:var(--accent)}
+@media(max-width:850px){.documents{grid-template-columns:repeat(2,minmax(0,1fr))}.container{padding:30px 18px}}
+@media(max-width:500px){.documents{grid-template-columns:1fr}.container{padding:22px 14px}.doc-card{min-height:0}.site-header{padding-bottom:16px}}
+</style></head><body><main class="container"><header class="site-header"><h1>Java Interview Study Materials</h1><p class="subtitle">Quick topic-by-topic revision, 5-minute recall, 30-minute reconstruction and deep dives. All eight guides work offline.</p></header><h2>Core Java Concepts</h2><div class="documents"><article class="doc-card"><div class="doc-title">Design Patterns</div><p class="doc-desc">23 Gang of Four patterns with modern Java examples</p><div class="doc-actions"><a class="quick" href="docs/java-design-patterns-revision-v11.html#L1-quick-revision">Quick revision</a><a href="docs/java-design-patterns-revision-v11.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article><article class="doc-card"><div class="doc-title">Functional Programming</div><p class="doc-desc">Lambdas, Streams, Optionals, and functional design</p><div class="doc-actions"><a class="quick" href="docs/java-functional-programming-revision-v3.html#L1-quick-revision">Quick revision</a><a href="docs/java-functional-programming-revision-v3.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article><article class="doc-card"><div class="doc-title">Threading & Concurrency</div><p class="doc-desc">Threads, synchronization, locks, executors, memory model</p><div class="doc-actions"><a class="quick" href="docs/java-threading-revision-v5.html#L1-quick-revision">Quick revision</a><a href="docs/java-threading-revision-v5.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article><article class="doc-card"><div class="doc-title">Garbage Collection</div><p class="doc-desc">GC algorithms, heap structure, tuning, troubleshooting</p><div class="doc-actions"><a class="quick" href="docs/java-garbage-collection-revision-v4.html#L1-quick-revision">Quick revision</a><a href="docs/java-garbage-collection-revision-v4.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article><article class="doc-card"><div class="doc-title">Collections Framework</div><p class="doc-desc">Lists, Sets, Maps, Queues, concurrent data structures</p><div class="doc-actions"><a class="quick" href="docs/java-collections-revision-v4.html#L1-quick-revision">Quick revision</a><a href="docs/java-collections-revision-v4.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article><article class="doc-card"><div class="doc-title">Low-Level Design</div><p class="doc-desc">15 classic system design problems with full solutions</p><div class="doc-actions"><a class="quick" href="docs/java-lld-revision-v4.html#L1-quick-revision">Quick revision</a><a href="docs/java-lld-revision-v4.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article></div><h2>Frameworks &amp; Distributed Systems</h2><div class="documents"><article class="doc-card"><div class="doc-title">Spring Framework</div><p class="doc-desc">Spring Boot, DI, AOP, MVC, transactions, data</p><div class="doc-actions"><a class="quick" href="docs/java-spring-revision-v3.html#L1-quick-revision">Quick revision</a><a href="docs/java-spring-revision-v3.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article><article class="doc-card"><div class="doc-title">Apache Kafka</div><p class="doc-desc">Message streaming, producers, consumers, patterns</p><div class="doc-actions"><a class="quick" href="docs/java-kafka-revision-v3.html#L1-quick-revision">Quick revision</a><a href="docs/java-kafka-revision-v3.html#L1-mental-map">Full guide <span aria-hidden="true">→</span></a></div></article></div><footer><span>Recall → Reconstruct → Master</span><a href="https://github.com/rohit-work/knowledgeBaseSharing">View on GitHub</a></footer></main></body></html>
