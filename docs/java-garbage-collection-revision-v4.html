@@ -100,8 +100,62 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(max-width:820px){header{padding:9px 12px}.wrap{padding:14px 12px 40px;gap:10px;flex-direction:column}nav{display:block;position:static;flex:auto;width:100%;max-height:145px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--card)}nav.hidden{display:none}main{width:100%}.card{padding:15px}.kb-links{grid-template-columns:1fr}.kb-recall-list li{grid-template-columns:1fr;gap:2px;padding:8px 0}header .sub{display:block;font-size:11px}.tab{font-size:12px;padding:6px 8px}#search{flex:1;min-width:120px}.kb-recall h2{font-size:22px}}
 @media print{header,nav,.kb-back,.kb-return{display:none!important}.wrap{display:block;padding:0}.card{break-inside:auto}}
 
+/* KB-STUDY-CSS:START */
+/* Shared controls, embedded in each offline HTML page by build_study_tools.py */
+[hidden]{display:none!important}
+.kb-study-button{font:inherit;font-size:12px;font-weight:650;line-height:1.4;padding:6px 10px;border-radius:6px;border:1px solid var(--kb-edge,var(--edge));background:var(--kb-soft,var(--soft));color:var(--kb-accent,var(--accent));cursor:pointer;white-space:nowrap}
+.kb-study-button:hover,.kb-study-button[aria-pressed="true"]{border-color:var(--kb-accent,var(--accent))}
+.kb-study-primary[aria-pressed="true"],.kb-save[aria-pressed="true"]{background:var(--kb-accent,var(--accent));color:var(--kb-accent-ink,var(--surface))}
+.kb-study-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 18px;padding:12px;border:1px solid var(--kb-edge);border-radius:8px;background:var(--kb-soft)}
+.kb-study-filter,.kb-topic-reviewed{font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.kb-study-filter input,.kb-topic-reviewed input{accent-color:var(--kb-accent,var(--accent));width:16px;height:16px;margin:0}
+.kb-guide-progress{margin-left:auto;min-width:120px;display:flex;flex-direction:column;gap:2px}
+.kb-study-count,.kb-card-progress{font-size:12px;color:var(--mut)}
+.kb-study-meter{display:block;width:100%;height:7px;appearance:auto;accent-color:var(--kb-accent,var(--accent))}
+.kb-recall-list:has(.kb-topic-actions) li{grid-template-columns:minmax(105px,23%) minmax(0,1fr) auto;gap:12px;align-items:start}
+.kb-topic-actions{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.kb-cue{min-width:0}
+.kb-cue-text{display:block}
+.kb-reveal{margin:2px 0}
+.kb-cue-text:not([hidden])+.kb-reveal:not([hidden]){margin-top:6px}
+.kb-study-warning,.kb-study-empty{font-size:13px;color:var(--mut);margin:8px 0}
+.kb-study-home-search{padding:18px 20px;background:var(--surface);border:1px solid var(--edge);border-radius:12px;margin-bottom:16px}
+.kb-study-home-search h2,.kb-study-dashboard h2{margin:0 0 10px;font-size:18px}
+.kb-search-controls{display:grid;grid-template-columns:minmax(140px,2fr) minmax(115px,1fr) minmax(110px,1fr);gap:10px;align-items:end}
+.kb-search-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:650;color:var(--mut)}
+.kb-search-controls input,.kb-search-controls select{font:inherit;font-size:14px;color:var(--ink);width:100%;min-width:0;padding:9px 10px;border:1px solid var(--edge);border-radius:7px;background:var(--bg)}
+.kb-search-controls input:focus,.kb-search-controls select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kb-search-meta,.kb-result-cue,.kb-search-status{font-size:12px;color:var(--mut)}
+.kb-search-status{margin:8px 0 0}
+.kb-search-result{display:flex;flex-direction:column;gap:2px;padding:11px 0;border-top:1px solid var(--edge);text-decoration:none;color:var(--ink)}
+.kb-search-result strong,.kb-saved-link{color:var(--accent)}
+.kb-search-result:hover strong,.kb-saved-link:hover{text-decoration:underline}
+.kb-results:not(:empty){margin-top:12px}
+.kb-search-more{margin-top:10px}
+.kb-study-dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:16px 20px;background:var(--surface);border:1px solid var(--edge);border-radius:12px;margin:0 0 22px}
+.kb-study-dashboard p{margin:4px 0}
+.kb-overall-count{font-weight:650;font-size:15px}
+.kb-study-dashboard details{min-width:0}
+.kb-study-dashboard summary{cursor:pointer;color:var(--accent);font-weight:650}
+.kb-saved-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge)}
+.kb-saved-link{font-size:13px;text-decoration:none}
+.kb-card-progress{margin-bottom:12px;display:flex;flex-direction:column;gap:3px}
+.kb-global-link{display:inline-flex;margin-left:12px;color:var(--kb-accent);font-size:12px;font-weight:650;text-decoration:none}
+.kb-global-link:hover{text-decoration:underline}
+@media(max-width:820px){.kb-study-toolbar{padding:10px;gap:8px}.kb-guide-progress{min-width:110px;margin-left:0}.kb-recall-list:has(.kb-topic-actions) li{grid-template-columns:minmax(0,1fr);gap:5px}.kb-topic-actions{justify-content:flex-start}.kb-study-dashboard{grid-template-columns:1fr;gap:12px}.kb-search-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.kb-search-controls label:first-child{grid-column:1/-1}}
+@media(max-width:480px){.kb-study-home-search,.kb-study-dashboard{padding:14px}.kb-search-controls{gap:6px}}
+@media print{.kb-study-toolbar,.kb-topic-actions,.kb-reveal,.kb-global-link{display:none!important}.kb-cue-text[hidden]{display:block!important}.kb-recall-list li[hidden]{display:grid!important}.kb-recall-list[hidden],.kb-group-title[hidden]{display:block!important}}
+/* Match the progress meter to the existing teal palette across engines. */
+.kb-study-meter{appearance:none;border:0;border-radius:999px;background:var(--kb-edge,var(--edge));overflow:hidden;height:6px}
+.kb-study-meter::-webkit-progress-bar{background:var(--kb-edge,var(--edge));border-radius:999px}
+.kb-study-meter::-webkit-progress-value{background:var(--kb-accent,var(--accent));border-radius:999px}
+.kb-study-meter::-moz-progress-bar{background:var(--kb-accent,var(--accent));border-radius:999px}
+/* KB-STUDY-CSS:END */
 </style></head><body>
-<header><a class="kb-back" href="../index.html">← Knowledge Base</a><h1>Java Garbage Collection <span class="sub">Recall · Reconstruct · Master — JDK 21 LTS baseline, notes through JDK 25</span></h1>
+<header><a class="kb-back" href="../index.html">← Knowledge Base</a><!-- KB-STUDY-LINK:START -->
+<a class="kb-global-link" href="../index.html#kb-global-search">Search all guides</a>
+<!-- KB-STUDY-LINK:END -->
+<h1>Java Garbage Collection <span class="sub">Recall · Reconstruct · Master — JDK 21 LTS baseline, notes through JDK 25</span></h1>
 <div class="tabs"><button class="tab on" data-l="1">Level 1 · Recall · 5 min</button><button class="tab" data-l="2">Level 2 · Reconstruct · 30 min</button><button class="tab" data-l="3">Level 3 · Master · Deep dive</button>
 <input id="search" type="search" placeholder="Search all levels"></div></header>
 <div class="wrap"><nav data-l="1" class=""><strong>Level 1 · Recall · 5 min</strong><a href="#L1-quick-revision" data-t="L1-quick-revision">Quick Revision</a><a href="#L1-mental-map" data-t="L1-mental-map">Mental Map</a><a href="#L1-fundamental-model" data-t="L1-fundamental-model">Fundamental Model</a><a href="#L1-collector-family-tree" data-t="L1-collector-family-tree">Collector Family Tree</a><a href="#L1-what-collector-when" data-t="L1-what-collector-when">What Collector When</a><a href="#L1-essential-flags-commands-one-minute-recall" data-t="L1-essential-flags-commands-one-minute-recall">Essential Flags &amp; Commands — One-Minute Recall</a><a href="#L1-key-identifiers" data-t="L1-key-identifiers">Key Identifiers</a><a href="#L1-the-most-important-distinction" data-t="L1-the-most-important-distinction">The Most Important Distinction</a></nav><nav data-l="2" class="hidden"><strong>Level 2 · Reconstruct · 30 min</strong><a href="#L2-1-founding-ideas-reachability" data-t="L2-1-founding-ideas-reachability">1. Founding Ideas &amp; Reachability</a><a href="#L2-2-allocation-generations-the-process" data-t="L2-2-allocation-generations-the-process">2. Allocation, Generations &amp; The Process</a><a href="#L2-3-heap-space-references-metaspace" data-t="L2-3-heap-space-references-metaspace">3. Heap Space, References &amp; Metaspace</a><a href="#L2-4-serial-parallel-g1" data-t="L2-4-serial-parallel-g1">4. Serial, Parallel &amp; G1</a><a href="#L2-5-zgc-shenandoah-epsilon" data-t="L2-5-zgc-shenandoah-epsilon">5. ZGC, Shenandoah &amp; Epsilon</a><a href="#L2-6-tuning-heap-sizing-pause-goals-logs" data-t="L2-6-tuning-heap-sizing-pause-goals-logs">6. Tuning: Heap Sizing, Pause Goals &amp; Logs</a><a href="#L2-7-choosing-a-collector" data-t="L2-7-choosing-a-collector">7. Choosing a Collector</a></nav><nav data-l="3" class="hidden"><strong>Level 3 · Master · Deep dive</strong><a href="#L3-1-reachability-roots-object-lifecycle-internals" data-t="L3-1-reachability-roots-object-lifecycle-internals">1 Reachability, Roots &amp; Object Lifecycle Internals</a><a href="#L3-2-allocation-tlabs-escape-analysis" data-t="L3-2-allocation-tlabs-escape-analysis">2 Allocation, TLABs &amp; Escape Analysis</a><a href="#L3-3-generations-promotion-minor-major-full" data-t="L3-3-generations-promotion-minor-major-full">3 Generations, Promotion &amp; Minor/Major/Full</a><a href="#L3-4-mark-sweep-compact-evacuate-phases" data-t="L3-4-mark-sweep-compact-evacuate-phases">4 Mark Sweep Compact Evacuate Phases</a><a href="#L3-5-write-barriers-card-tables-remembered-sets" data-t="L3-5-write-barriers-card-tables-remembered-sets">5 Write Barriers, Card Tables &amp; Remembered Sets</a><a href="#L3-6-stop-the-world-vs-concurrent-marking" data-t="L3-6-stop-the-world-vs-concurrent-marking">6 Stop-the-World vs Concurrent Marking</a><a href="#L3-7-heap-layout-region-based-heaps" data-t="L3-7-heap-layout-region-based-heaps">7 Heap Layout &amp; Region-Based Heaps</a><a href="#L3-8-references-weak-soft-phantom" data-t="L3-8-references-weak-soft-phantom">8 References Weak Soft Phantom</a><a href="#L3-9-metaspace-direct-memory-off-heap" data-t="L3-9-metaspace-direct-memory-off-heap">9 Metaspace, Direct Memory &amp; Off-Heap</a><a href="#L3-g1-internals-regions-garbage-first" data-t="L3-g1-internals-regions-garbage-first">G1 Internals Regions &amp; Garbage-First</a><a href="#L3-zgc-shenandoah-concurrent-relocation" data-t="L3-zgc-shenandoah-concurrent-relocation">ZGC &amp; Shenandoah Concurrent Relocation</a><a href="#L3-serial-parallel-epsilon-collector-history" data-t="L3-serial-parallel-epsilon-collector-history">Serial Parallel Epsilon &amp; Collector History</a><a href="#L3-heap-sizing-allocation-rate-pause-goals" data-t="L3-heap-sizing-allocation-rate-pause-goals">Heap Sizing Allocation Rate &amp; Pause Goals</a><a href="#L3-gc-logs-diagnostics-commands" data-t="L3-gc-logs-diagnostics-commands">GC Logs &amp; Diagnostics Commands</a><a href="#L3-memory-leaks-heap-dump-analysis" data-t="L3-memory-leaks-heap-dump-analysis">Memory Leaks &amp; Heap Dump Analysis</a><a href="#L3-outofmemoryerror-types" data-t="L3-outofmemoryerror-types">OutOfMemoryError Types</a><a href="#L3-evolution-latest-trends" data-t="L3-evolution-latest-trends">Evolution &amp; Latest Trends</a><a href="#L3-senior-interview-questions-traps" data-t="L3-senior-interview-questions-traps">Senior Interview Questions &amp; Traps</a></nav><main>
@@ -3623,4 +3677,123 @@ document.getElementById('search').addEventListener('input',e=>{const q=e.target.
  mark();
 })();
 
-</script></body></html>
+</script><!-- KB-STUDY-SCRIPTS:START -->
+<script type="application/json" id="kb-guide-meta">{"path":"docs/java-garbage-collection-revision-v4.html","title":"Garbage Collection"}</script>
+<script>
+/* Shared by the generated, self-contained HTML pages. */
+(() => {
+  const key = 'rohit-knowledge-base.study.v1';
+  let memory = { reviewed: {}, saved: {} }, available = true;
+  function read() {
+    if (!available) return memory;
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      const clean = obj => Object.fromEntries(Object.entries(obj && typeof obj === 'object' ? obj : {}).filter(([, v]) => v === true));
+      memory = { reviewed: clean(raw.reviewed), saved: clean(raw.saved) };
+    } catch (e) { available = false; }
+    return memory;
+  }
+  function set(kind, topic, checked) {
+    const state = read();
+    if (checked) state[kind][topic] = true; else delete state[kind][topic];
+    if (available) {
+      try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) { available = false; }
+    }
+    return state;
+  }
+  function element(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  window.KBStudy = { read, set, available: () => available, key, element };
+})();
+
+(() => {
+  const K = window.KBStudy, root = document.getElementById('L1-quick-revision');
+  if (!root || !K) return;
+  const meta = JSON.parse(document.getElementById('kb-guide-meta').textContent);
+  let recall = false;
+  const toolbar = K.element('div', 'kb-study-toolbar');
+  const recallButton = K.element('button', 'kb-study-button kb-study-primary', 'Start active recall');
+  recallButton.type = 'button'; recallButton.setAttribute('aria-pressed', 'false');
+  const hide = K.element('button', 'kb-study-button', 'Hide answers'); hide.type = 'button'; hide.hidden = true;
+  const filterLabel = K.element('label', 'kb-study-filter'), filter = K.element('input');
+  filter.type = 'checkbox'; filterLabel.append(filter, ' Unreviewed only');
+  const progress = K.element('div', 'kb-guide-progress');
+  const count = K.element('span', 'kb-study-count'); count.setAttribute('aria-live','polite');
+  const meter = K.element('progress', 'kb-study-meter'); meter.setAttribute('aria-label','Guide revision progress');
+  progress.append(count, meter); toolbar.append(recallButton, hide, filterLabel, progress);
+  root.querySelector('.kb-intro').after(toolbar);
+  const warning = K.element('p', 'kb-study-warning', 'Browser storage is unavailable. Changes are kept only while this page is open.');
+  warning.hidden = true; toolbar.after(warning);
+  const zero = K.element('p', 'kb-study-empty', 'All topics in this guide are reviewed. Clear the filter to see them again.');
+  zero.hidden = true; root.querySelector('.kb-connections').before(zero);
+  const rows = [];
+  root.querySelectorAll('.kb-recall-list > li').forEach((li, i) => {
+    const a = li.querySelector('a'), cue = li.querySelector('span');
+    if (!a || !cue) return;
+    const id = a.getAttribute('href').slice(1);
+    const topic = meta.path + '#' + id;
+    const holder = K.element('div','kb-cue');
+    cue.classList.add('kb-cue-text'); cue.id = 'kb-answer-' + i;
+    cue.before(holder); holder.append(cue);
+    const reveal = K.element('button','kb-study-button kb-reveal','Reveal answer');
+    reveal.type = 'button'; reveal.setAttribute('aria-controls', cue.id); reveal.setAttribute('aria-expanded','false'); reveal.hidden = true;
+    holder.append(reveal);
+    const controls = K.element('div','kb-topic-actions');
+    const checkLabel = K.element('label','kb-topic-reviewed'), check = K.element('input');
+    check.type = 'checkbox'; check.setAttribute('aria-label','Mark ' + a.textContent.trim() + ' reviewed');
+    checkLabel.append(check, ' Reviewed');
+    const save = K.element('button','kb-study-button kb-save','Save');
+    save.type = 'button'; save.setAttribute('aria-pressed','false');
+    save.setAttribute('aria-label','Save ' + a.textContent.trim() + ' for later');
+    controls.append(checkLabel, save); li.append(controls);
+    let revealed = false;
+    function showAnswer(value) {
+      revealed = value; cue.hidden = recall && !revealed;
+      reveal.hidden = !recall; reveal.textContent = revealed ? 'Hide answer' : 'Reveal answer';
+      reveal.setAttribute('aria-expanded', String(recall && revealed));
+    }
+    reveal.addEventListener('click', () => showAnswer(!revealed));
+    check.addEventListener('change', () => { K.set('reviewed', topic, check.checked); refresh(); });
+    save.addEventListener('click', () => { const old = K.read().saved[topic]; K.set('saved',topic,!old); refresh(); });
+    rows.push({li, topic, check, save, showAnswer});
+  });
+  meter.max = rows.length;
+  function refresh() {
+    const state = K.read();
+    let n = 0, visible = 0;
+    rows.forEach(r => {
+      const reviewed = !!state.reviewed[r.topic], saved = !!state.saved[r.topic];
+      r.check.checked = reviewed; r.save.textContent = saved ? 'Saved' : 'Save';
+      r.save.setAttribute('aria-pressed',String(saved));
+      r.li.hidden = filter.checked && reviewed;
+      if (reviewed) n++;
+      if (!r.li.hidden) visible++;
+    });
+    root.querySelectorAll('.kb-recall-list').forEach(list => {
+      const any = Array.from(list.children).some(li => !li.hidden);
+      list.hidden = !any;
+      const heading = list.previousElementSibling;
+      if (heading && heading.classList.contains('kb-group-title')) heading.hidden = !any;
+    });
+    meter.value = n; count.textContent = n + ' / ' + rows.length + ' reviewed';
+    zero.hidden = visible !== 0; warning.hidden = K.available();
+  }
+  recallButton.addEventListener('click', () => {
+    recall = !recall; recallButton.textContent = recall ? 'Exit active recall' : 'Start active recall';
+    recallButton.setAttribute('aria-pressed',String(recall)); hide.hidden = !recall;
+    rows.forEach(r => r.showAnswer(false));
+  });
+  hide.addEventListener('click', () => rows.forEach(r => r.showAnswer(false)));
+  filter.addEventListener('change', refresh);
+  window.addEventListener('storage', e => { if (e.key === K.key || e.key === null) refresh(); });
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+
+</script>
+<!-- KB-STUDY-SCRIPTS:END -->
+</body></html>

@@ -236,6 +236,29 @@ Each HTML document follows this structure:
 
 ---
 
+## Interactive study tools
+
+- **Search all guides:** search section titles, subheadings and quick revision cues from the homepage; filter by guide and learning level. Use `/` to focus search and Enter to open the top result.
+- **Active recall:** open Quick Revision in any guide, start active recall, and reveal cues individually. Exit the mode to read all cues normally.
+- **Revision progress and saved topics:** mark topics reviewed, filter to unreviewed topics, and save topics for later. The homepage shows overall and per-guide progress and saved topic links. Progress stays in this browser's local storage; it is not synced across devices. Opening individual HTML files still works offline, but browsers may isolate local-file storage per file. Use the deployed site or a local HTTP server for shared progress across guides.
+
+### Regenerating and verifying the study tools
+
+Shared styles and scripts live in `tools/`. Generated HTML embeds them to keep every guide self-contained. After updating an existing guide or the shared controls, regenerate the search index and inline bundles:
+
+```sh
+python tools/build_study_tools.py
+python tools/build_study_tools.py --check
+```
+
+The check verifies generated files, indexed anchors, local links and duplicate HTML IDs. Optional Chromium regression tests also exercise search, reveal/hide, review progress, bookmarks, persistence and mobile layout:
+
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+node tools/test_study_tools.cjs
+```
+
 ## 🔄 Contributing
 
 This is a personal study collection. To improve:
